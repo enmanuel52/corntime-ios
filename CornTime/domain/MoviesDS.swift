@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol MoviesDataSource{
+public protocol MoviesDS{
     
     func getUpcoming(page: Int) async -> Result<Page<Movie>, NetworkError>
 }

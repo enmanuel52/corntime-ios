@@ -7,7 +7,12 @@
 
 import Foundation
 
-struct Page<T> {
+public class Page<T> {
     let data: [T]
     let totalPages: Int
+    
+    init (data: [T], totalPages: Int) {
+        self.data = data
+        self.totalPages = totalPages
+    }
 }

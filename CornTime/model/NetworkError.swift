@@ -7,6 +7,6 @@
 
 import Foundation
 
-enum NetworkError: Error{
+public enum NetworkError: Error{
     case parsingError, unauthorized, unknown
 }

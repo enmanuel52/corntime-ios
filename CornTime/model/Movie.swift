@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Movie {
+public struct Movie {
     let adult: Bool
     let backdropPath: String?
     let genreIds: [Int]
