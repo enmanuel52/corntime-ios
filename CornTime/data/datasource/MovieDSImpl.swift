@@ -6,52 +6,81 @@
 //
 
 import Foundation
+import Playgrounds
 
 class MovieDSImpl: MoviesDS {
 
     func getUpcoming(page: Int) async -> Result<Page<Movie>, NetworkError> {
+        guard
+            let request = Network.get(
+                with: "movie/upcoming",
+                query: ["page": String(page)]
+            )
+        else {
+            return Result.failure(NetworkError.unknown)
+        }
+
+        return await Network.safeCall(
+            for: request,
+            mapper: \PageDto<MovieDto>.toModel
+        )
+    }
+
+    func getNowPlaying(page: Int) async -> Result<Page<Movie>, NetworkError> {
         guard let request = Network.get(with: "movie/upcoming?page=\(page)")
         else {
             return Result.failure(NetworkError.unknown)
         }
 
-        return await runNetworkCatching(for: request) {
-            (response: PageDto<MovieDto>) in
-            Page(
-                data: response.data.map { $0.toModel() },
-                totalPages: response.totalPages,
-            )
+        return await Network.safeCall(
+            for: request,
+            mapper: \PageDto<MovieDto>.toModel
+        )
+    }
+
+    func getPopular(page: Int) async -> Result<Page<Movie>, NetworkError> {
+        guard let request = Network.get(with: "movie/upcoming?page=\(page)")
+        else {
+            return Result.failure(NetworkError.unknown)
         }
+
+        return await Network.safeCall(
+            for: request,
+            mapper: \PageDto<MovieDto>.toModel
+        )
+    }
+
+    func getTopRated(page: Int) async -> Result<Page<Movie>, NetworkError> {
+        guard let request = Network.get(with: "movie/upcoming?page=\(page)")
+        else {
+            return Result.failure(NetworkError.unknown)
+        }
+
+        return await Network.safeCall(
+            for: request,
+            mapper: \PageDto<MovieDto>.toModel
+        )
     }
 }
 
-func runNetworkCatching<Dto: Codable, Model>(
-    for request: URLRequest,
-    mapper: (Dto) -> Model,
-) async -> Result<Model, NetworkError> {
-    do {
-        let (data, response) = try await URLSession.shared.data(for: request)
+extension PageDto<MovieDto> {
+    fileprivate var toModel: Page<Movie> {
+        Page(
+            data: data.map { $0.toModel() },
+            totalPages: totalPages,
+        )
+    }
+}
 
-        guard let httpResponse = response as? HTTPURLResponse else {
-            return .failure(NetworkError.unknown)
+#Playground {
+    Task {
+        let playing = await MovieDSImpl().getNowPlaying(page: 1)
+
+        switch playing {
+        case .success(let page):
+            print(page)
+        case .failure(let error):
+            print(error)
         }
-
-        // that weird operator gets wheter a value is contained
-        if !(200..<300 ~= httpResponse.statusCode) {
-            if httpResponse.statusCode == 401 {
-                return .failure(NetworkError.unauthorized)
-            } else {
-                return .failure(NetworkError.unknown)
-            }
-        }
-
-        guard let decoded = try? JSONDecoder().decode(Dto.self, from: data)
-        else {
-            return .failure(NetworkError.parsingError)
-        }
-
-        return .success(mapper(decoded))
-    } catch {
-        return .failure(NetworkError.unknown)
     }
 }

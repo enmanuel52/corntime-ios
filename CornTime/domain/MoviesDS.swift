@@ -10,4 +10,7 @@ import Foundation
 public protocol MoviesDS{
     
     func getUpcoming(page: Int) async -> Result<Page<Movie>, NetworkError>
+    func getNowPlaying(page: Int) async -> Result<Page<Movie>, NetworkError>
+    func getTopRated(page: Int) async -> Result<Page<Movie>, NetworkError>
+    func getPopular(page: Int) async -> Result<Page<Movie>, NetworkError>
 }
