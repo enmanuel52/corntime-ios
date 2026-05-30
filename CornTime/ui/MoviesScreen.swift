@@ -13,7 +13,7 @@ struct MoviesScreen: View {
     var body: some View {
 
         NavigationStack {
-            ScrollView(.vertical) {
+            ScrollView(.vertical, showsIndicators: false) {
                 if viewModel.state.loading {
                     ProgressView("loading movies")
                 }
@@ -37,9 +37,8 @@ struct MoviesScreen: View {
             }
         }
         .navigationTitle("Movies")
-        .onAppear {
-            Task { await viewModel.loadData() }
-        }.alert("Error", isPresented: $viewModel.state.showAlert) {
+        .onAppear(perform: viewModel.onLoadData)
+        .alert("Error", isPresented: $viewModel.state.showAlert) {
             Button("Accept", role: .close) {
                 viewModel.dismissDialog()
             }
@@ -66,13 +65,13 @@ struct MovieRow: View {
             Section(label, isExpanded: $isExpanded) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 8) {
-                        Spacer(minLength: 8).frame(height: height)
+                        Spacer(minLength: 8).frame(height: height)  // the height was defined, otherwise the cards shink
                         ForEach(movies, id: \.id) { movie in
                             MovieItemCard(
                                 title: movie.title,
                                 posterUrl: movie.posterPath,
                                 voteAverage: movie.voteAverage
-                            ).frame(maxWidth: width)
+                            ).frame(width: width)
                         }
                         Spacer(minLength: 8)
                     }
@@ -87,7 +86,7 @@ struct MovieItemCard: View {
     let posterUrl: String?
     let voteAverage: Double
 
-    var rating: String { String(Int(voteAverage)) }
+    var rating: String { String(Int(voteAverage / 2)) }
 
     var body: some View {
         VStack(alignment: .center) {
@@ -100,21 +99,21 @@ struct MovieItemCard: View {
                 } placeholder: {
                     Image("moviePoster").resizable()
                 }.modifier(PosterImageModifier())
-                    
+
             } else {
                 Image("moviePoster")
                     .resizable()
                     .modifier(PosterImageModifier())
             }
 
-            HStack(alignment: .top) {
-                Text(title).font(.headline).lineLimit(2, reservesSpace: true)
+            HStack(alignment: .center) {
+                Text(title).font(.title3).lineLimit(1)
 
-                HStack(alignment: .bottom, spacing: 0) {
-                    Text(rating).font(.subheadline)
+                HStack(alignment: .center, spacing: 1) {
+                    Text(rating).font(.default)
                     Image(systemName: "star.fill", ).resizable()
                         .scaledToFit()
-                        .frame(width: 16)
+                        .frame(width: 14)
                         .foregroundColor(.yellow)
                 }.padding(.leading, 2).padding(.top, 1)
             }
@@ -126,8 +125,8 @@ struct PosterImageModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .aspectRatio(aspectRatio, contentMode: .fit)
-            .cornerRadius(12)
-            .shadow(radius: 6)
+            .cornerRadius(28)
+            .shadow(radius: 8, x: 0, y: 8)
     }
 }
 

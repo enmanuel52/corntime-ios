@@ -9,57 +9,54 @@ import Foundation
 import Playgrounds
 
 class MovieDSImpl: MoviesDS {
+    let network: Network
+
+    init(network: Network) {
+        self.network = network
+    }
 
     func getUpcoming(page: Int) async -> Result<Page<Movie>, NetworkError> {
-        guard
-            let request = Network.get(
-                with: "movie/upcoming",
+
+        await runCatching {
+            let pageDto: PageDto<MovieDto> = try await network.get(
+                "movie/upcoming",
                 query: ["page": String(page)]
             )
-        else {
-            return Result.failure(NetworkError.unknown)
+            return pageDto.toModel
         }
-
-        return await Network.safeCall(
-            for: request,
-            mapper: \PageDto<MovieDto>.toModel
-        )
     }
 
     func getNowPlaying(page: Int) async -> Result<Page<Movie>, NetworkError> {
-        guard let request = Network.get(with: "movie/upcoming?page=\(page)")
-        else {
-            return Result.failure(NetworkError.unknown)
-        }
 
-        return await Network.safeCall(
-            for: request,
-            mapper: \PageDto<MovieDto>.toModel
-        )
+        await runCatching {
+            let pageDto: PageDto<MovieDto> = try await network.get(
+                "movie/now_playing",
+                query: ["page": String(page)]
+            )
+            return pageDto.toModel
+        }
     }
 
     func getPopular(page: Int) async -> Result<Page<Movie>, NetworkError> {
-        guard let request = Network.get(with: "movie/upcoming?page=\(page)")
-        else {
-            return Result.failure(NetworkError.unknown)
-        }
 
-        return await Network.safeCall(
-            for: request,
-            mapper: \PageDto<MovieDto>.toModel
-        )
+        await runCatching {
+            let pageDto: PageDto<MovieDto> = try await network.get(
+                "movie/popular",
+                query: ["page": String(page)]
+            )
+            return pageDto.toModel
+        }
     }
 
     func getTopRated(page: Int) async -> Result<Page<Movie>, NetworkError> {
-        guard let request = Network.get(with: "movie/upcoming?page=\(page)")
-        else {
-            return Result.failure(NetworkError.unknown)
-        }
 
-        return await Network.safeCall(
-            for: request,
-            mapper: \PageDto<MovieDto>.toModel
-        )
+        await runCatching {
+            let pageDto: PageDto<MovieDto> = try await network.get(
+                "movie/top_rated",
+                query: ["page": String(page)]
+            )
+            return pageDto.toModel
+        }
     }
 }
 
@@ -74,7 +71,16 @@ extension PageDto<MovieDto> {
 
 #Playground {
     Task {
-        let playing = await MovieDSImpl().getNowPlaying(page: 1)
+        let playing = await MovieDSImpl(
+            network: Network(
+                baseUrl: BASE_URL,
+                headers: ["Content-Type": "application/json"],
+                query: [
+                    "language": "en",
+                    "api_key": API_KEY,
+                ]
+            )
+        ).getNowPlaying(page: 1)
 
         switch playing {
         case .success(let page):

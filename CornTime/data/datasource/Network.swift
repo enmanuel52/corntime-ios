@@ -7,54 +7,100 @@
 
 import Foundation
 
-class Network{
-    static func get(with endpoint: String, query: [String: String] = [:]) -> URLRequest? {
-        var string = BASE_URL + endpoint
-        string.append("?language=en")
-        string.append("&api_key=\(API_KEY)")
-        query.forEach { string.append("&\($0.key)=\($0.value)") }
-        
-        guard let url = URL(string: string) else {
-            return nil
-        }
+class Network {
+    let baseUrl: String
+    let baseHeaders: [String: String]
+    let baseQuery: [String: String]
+
+    init(baseUrl: String, headers: [String: String] = [:], query: [String: String] = [:]) {
+        self.baseUrl = baseUrl
+        self.baseHeaders = headers
+        self.baseQuery = query
+    }
+
+    func get<T: Codable>(
+        _ endPoint: String,
+        query: [String: String] = [:],
+        headers: [String: String] = [:]
+    ) async throws -> T {
+
+        let url = try buildURL(endPoint, query: query)
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-        return request
+        request.addHeaders(baseHeaders, headers)
+        
+        return try await proceed(request)
+    }
+
+    private func buildURL(
+        _ endPoint: String,
+        query: [String: String] = [:],
+    ) throws -> URL {
+
+        var string = baseUrl + endPoint
+        
+        for (key, value) in baseQuery {
+            let prefix = string.contains("?") ? "&" : "?"
+            string.append("\(prefix)\(key)=\(value)")
+        }
+        
+        print(string)
+        for (key, value) in query {
+            let prefix = string.contains("?") ? "&" : "?"
+            string.append("\(prefix)\(key)=\(value)")
+        }
+
+        guard let url = URL(string: string) else {
+            throw NetworkError.unknown
+        }
+        return url
     }
     
-    static func safeCall<Dto: Codable, Model>(
-        for request: URLRequest,
-        mapper: (Dto) -> Model,
-    ) async -> Result<Model, NetworkError> {
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-
-            guard let httpResponse = response as? HTTPURLResponse else {
-                return .failure(NetworkError.unknown)
-            }
-
-            // that weird operator gets wheter a value is contained
-            if !(200..<300 ~= httpResponse.statusCode) {
-                
-                if httpResponse.statusCode == 401 {
-                    return .failure(NetworkError.unauthorized)
-                } else {
-                    return .failure(NetworkError.unknown)
-                }
-            }
-
-            guard let decoded = try? JSONDecoder().decode(Dto.self, from: data)
-            else {
-                print(String(data: data, encoding: .utf8))
-                return .failure(NetworkError.parsingError)
-            }
-
-            return .success(mapper(decoded))
-        } catch {
-            return .failure(NetworkError.unknown)
+    private func proceed<T: Codable>(_ request: URLRequest) async throws -> T {
+        let (data, response) = try await URLSession.shared.data(
+            for: request
+        )
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw NetworkError.unknown
         }
+
+        // that weird operator gets wheter a value is contained
+        if !(200..<300 ~= httpResponse.statusCode) {
+            if httpResponse.statusCode == 401 {
+                throw NetworkError.unauthorized
+            } else {
+                throw NetworkError.unknown
+            }
+        }
+        
+        guard let decoded = try? JSONDecoder().decode(T.self, from: data)
+        else {
+            
+            throw NetworkError.parsingError
+        }
+
+        return decoded
+    }
+}
+
+extension URLRequest {
+    mutating func addHeaders(_ headers: [String: String]...) {
+        for header in headers {
+            for (key, value) in header {
+                self.setValue(value, forHTTPHeaderField: key)
+            }
+        }
+    }
+}
+
+internal func runCatching<T>(_ body: () async throws -> T) async -> Result<T, NetworkError> {
+    do {
+        let result = try await body()
+        return .success(result)
+    } catch {
+        return .failure(error as? NetworkError ?? .unknown)
     }
 }

@@ -17,8 +17,14 @@ class MoviesVM {
         self.dataSource = dataSource
     }
     
-    // Rethink this
-    func loadData() async {
+    func onLoadData() {
+        Task {
+            await loadData()
+        }
+    }
+    
+    // Rethink this design pattern
+    private func loadData() async {
         state.loading = true
         
         // runnig in parallel
