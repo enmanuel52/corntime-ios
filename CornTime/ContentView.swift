@@ -10,7 +10,13 @@ import SwiftUI
 struct ContentView: View {
 
     var body: some View {
-        Text("hi movie lover")
+        NavigationStack{
+            MoviesScreen(
+                viewModel: MoviesVM(
+                    dataSource: MovieDSImpl()
+                )
+            )
+        }
     }
 }
 
