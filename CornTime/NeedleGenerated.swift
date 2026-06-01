@@ -29,17 +29,6 @@ private class MoviesDependency4b24739a13b3ceeb0a92Provider: MoviesDependency {
 private func factory5055020a2e7bd23cad33b3a8f24c1d289f2c0f2e(_ component: NeedleFoundation.Scope) -> AnyObject {
     return MoviesDependency4b24739a13b3ceeb0a92Provider(rootComponent: parent1(component) as! RootComponent)
 }
-private class NetworkDependency19f280b8589b52726eefProvider: NetworkDependency {
-
-
-    init() {
-
-    }
-}
-/// ^->RootComponent->NetworkComponent
-private func factorycbd5d89bce006692a8e0e3b0c44298fc1c149afb(_ component: NeedleFoundation.Scope) -> AnyObject {
-    return NetworkDependency19f280b8589b52726eefProvider()
-}
 
 #else
 extension MoviesComponent: NeedleFoundation.Registration {
@@ -50,13 +39,7 @@ extension MoviesComponent: NeedleFoundation.Registration {
 extension RootComponent: NeedleFoundation.Registration {
     public func registerItems() {
 
-        localTable["network-Network"] = { [unowned self] in self.network as Any }
         localTable["movieDS-MoviesDS"] = { [unowned self] in self.movieDS as Any }
-    }
-}
-extension NetworkComponent: NeedleFoundation.Registration {
-    public func registerItems() {
-
     }
 }
 
@@ -77,7 +60,6 @@ private func registerProviderFactory(_ componentPath: String, _ factory: @escapi
 @inline(never) private func register1() {
     registerProviderFactory("^->RootComponent->MoviesComponent", factory5055020a2e7bd23cad33b3a8f24c1d289f2c0f2e)
     registerProviderFactory("^->RootComponent", factoryEmptyDependencyProvider)
-    registerProviderFactory("^->RootComponent->NetworkComponent", factorycbd5d89bce006692a8e0e3b0c44298fc1c149afb)
 }
 #endif
 

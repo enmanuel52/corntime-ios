@@ -9,23 +9,19 @@ import Foundation
 import NeedleFoundation
 
 class RootComponent: BootstrapComponent {
+    
+    let networkComponent = NetworkComponent()
 
     nonisolated override init() {
         super.init()
     }
     
-    public var network: Network {
-        Network.getDefault()
-    }
-    
+    // data sources
     public var movieDS: MoviesDS {
-        MovieDSImpl(network: network)
+        networkComponent.movieDS
     }
 
-    var networkComponent: NetworkComponent {
-        NetworkComponent(parent: self)
-    }
-
+    // views
     var moviesComponent: MoviesComponent {
         MoviesComponent(parent: self)
     }

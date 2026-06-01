@@ -6,22 +6,14 @@
 //
 
 import Foundation
-import NeedleFoundation
 
-protocol NetworkDependency: Dependency {
+class NetworkComponent {
 
-}
-
-class NetworkComponent: Component<NetworkDependency> {
-    nonisolated override init(parent: any Scope) {
-        super.init(parent: parent)
-    }
-
-    public var network: Network {
-        shared { Network.getDefault() }
+    fileprivate var network: Network {
+        Network.getDefault()
     }
 
     public var movieDS: MoviesDS {
-        shared { MovieDSImpl(network: network) }
+        MovieDSImpl(network: network)
     }
 }
