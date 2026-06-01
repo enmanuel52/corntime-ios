@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE512FCCC811007D2A8B /* NeedleFoundation */; };
+		34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		348545392FC9FCBE00725ED8 /* CornTime.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CornTime.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -47,6 +52,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */,
+				34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,6 +86,7 @@
 				348545352FC9FCBE00725ED8 /* Sources */,
 				348545362FC9FCBE00725ED8 /* Frameworks */,
 				348545372FC9FCBE00725ED8 /* Resources */,
+				34E3DE622FCCF217007D2A8B /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -89,6 +97,8 @@
 			);
 			name = CornTime;
 			packageProductDependencies = (
+				34E3DE512FCCC811007D2A8B /* NeedleFoundation */,
+				34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */,
 			);
 			productName = CornTime;
 			productReference = 348545392FC9FCBE00725ED8 /* CornTime.app */;
@@ -118,6 +128,9 @@
 			);
 			mainGroup = 348545302FC9FCBE00725ED8;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3485453A2FC9FCBE00725ED8 /* Products */;
 			projectDirPath = "";
@@ -137,6 +150,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		34E3DE622FCCF217007D2A8B /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 12;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "export SOURCEKIT_LOGGING=0 && /opt/homebrew/bin/needle generate CornTime/NeedleGenerated.swift CornTime/\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		348545352FC9FCBE00725ED8 /* Sources */ = {
@@ -276,6 +309,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -307,6 +341,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -352,6 +387,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/uber/needle";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		34E3DE512FCCC811007D2A8B /* NeedleFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */;
+			productName = NeedleFoundation;
+		};
+		34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */;
+			productName = NeedleFoundationTest;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 348545312FC9FCBE00725ED8 /* Project object */;
 }

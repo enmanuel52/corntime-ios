@@ -8,26 +8,11 @@
 import SwiftUI
 
 struct ContentView: View {
+    var moviesScreen: MoviesScreen
 
     var body: some View {
         NavigationStack {
-            MoviesScreen(
-                viewModel: MoviesVM(
-                    dataSource: MovieDSImpl(
-                        network: Network(
-                            baseUrl: BASE_URL,
-                            headers: ["Content-Type": "application/json"],
-                            query: [
-                                "language": "en", "api_key": API_KEY,
-                            ]
-                        )
-                    )
-                )
-            )
+            moviesScreen
         }
     }
-}
-
-#Preview {
-    ContentView()
 }

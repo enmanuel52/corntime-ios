@@ -5,14 +5,19 @@
 //  Created by Enmanuel on 5/29/26.
 //
 
+import NeedleFoundation
 import SwiftUI
 
 @main
 struct CornTimeApp: App {
 
+    init() {
+        registerProviderFactories()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootComponent().contentView
         }
     }
 }

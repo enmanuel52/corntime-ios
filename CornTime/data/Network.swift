@@ -12,7 +12,11 @@ class Network {
     let baseHeaders: [String: String]
     let baseQuery: [String: String]
 
-    init(baseUrl: String, headers: [String: String] = [:], query: [String: String] = [:]) {
+    init(
+        baseUrl: String,
+        headers: [String: String] = [:],
+        query: [String: String] = [:]
+    ) {
         self.baseUrl = baseUrl
         self.baseHeaders = headers
         self.baseQuery = query
@@ -30,7 +34,7 @@ class Network {
         request.httpMethod = "GET"
 
         request.addHeaders(baseHeaders, headers)
-        
+
         return try await proceed(request)
     }
 
@@ -40,12 +44,12 @@ class Network {
     ) throws -> URL {
 
         var string = baseUrl + endPoint
-        
+
         for (key, value) in baseQuery {
             let prefix = string.contains("?") ? "&" : "?"
             string.append("\(prefix)\(key)=\(value)")
         }
-        
+
         print(string)
         for (key, value) in query {
             let prefix = string.contains("?") ? "&" : "?"
@@ -57,12 +61,12 @@ class Network {
         }
         return url
     }
-    
+
     private func proceed<T: Codable>(_ request: URLRequest) async throws -> T {
         let (data, response) = try await URLSession.shared.data(
             for: request
         )
-        
+
         guard let httpResponse = response as? HTTPURLResponse else {
             throw NetworkError.unknown
         }
@@ -75,14 +79,24 @@ class Network {
                 throw NetworkError.unknown
             }
         }
-        
+
         guard let decoded = try? JSONDecoder().decode(T.self, from: data)
         else {
-            
+
             throw NetworkError.parsingError
         }
 
         return decoded
+    }
+
+    static func getDefault() -> Network {
+        Network(
+            baseUrl: BASE_URL,
+            headers: ["Content-Type": "application/json"],
+            query: [
+                "language": "en", "api_key": API_KEY,
+            ]
+        )
     }
 }
 
@@ -96,7 +110,9 @@ extension URLRequest {
     }
 }
 
-internal func runCatching<T>(_ body: () async throws -> T) async -> Result<T, NetworkError> {
+internal func runCatching<T>(_ body: () async throws -> T) async -> Result<
+    T, NetworkError
+> {
     do {
         let result = try await body()
         return .success(result)
