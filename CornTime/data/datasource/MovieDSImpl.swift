@@ -58,6 +58,13 @@ class MovieDSImpl: MoviesDS {
             return pageDto.toModel
         }
     }
+
+    func get(id: String) async -> Result<MovieDetails, NetworkError> {
+        await runCatching {
+            let movie: MovieDetailsDTO = try await network.get("movie/\(id)")
+            return movie.toModel()
+        }
+    }
 }
 
 extension PageDto<MovieDto> {

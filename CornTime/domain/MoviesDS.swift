@@ -13,4 +13,6 @@ public protocol MoviesDS {
     func getNowPlaying(page: Int) async -> Result<Page<Movie>, NetworkError>
     func getTopRated(page: Int) async -> Result<Page<Movie>, NetworkError>
     func getPopular(page: Int) async -> Result<Page<Movie>, NetworkError>
+    
+    func get(id: String) async -> Result<MovieDetails, NetworkError>
 }
