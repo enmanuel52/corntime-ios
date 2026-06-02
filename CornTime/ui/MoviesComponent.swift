@@ -22,7 +22,7 @@ class MoviesComponent: Component<MoviesDependency> {
         MoviesVM(dataSource: dependency.movieDS)
     }
 
-    var moviesScreen: MoviesScreen {
-        MoviesScreen(viewModel: moviesVM)
+    var movieDetailsVM: MovieDetailsVM {
+        MovieDetailsVM(dataSource: dependency.movieDS)
     }
 }

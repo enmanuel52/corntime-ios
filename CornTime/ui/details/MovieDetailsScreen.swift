@@ -5,4 +5,113 @@
 //  Created by Enmanuel on 6/1/26.
 //
 
-import Foundation
+import SwiftUI
+
+struct MovieDetailsScreen: View {
+    @State var viewModel: MovieDetailsVM
+    let movieId: Int
+
+    var body: some View {
+        VStack {
+            if viewModel.state.loading {
+                ProgressView("loading movies")
+            }
+
+            ScrollView {
+                if let details = viewModel.state.details {
+                    DetailsImage(url: details.backdropPath)
+
+                    Information(
+                        title: details.title,
+                        year: details.releaseYear,
+                        rating: details.voteAverage / 2.0,
+                        genres: details.formattedGenres,
+                        duration: details.duration
+                    )
+
+                    Overview(text: details.overview)
+                }
+            }
+        }
+        .navigationTitle("Details")
+        .onAppear {
+            Task {
+                await viewModel.fetchDetails(for: movieId)
+            }
+        }
+        .alert("Error", isPresented: $viewModel.state.showAlert) {
+            Button("Accept", role: .close) {
+                viewModel.dismissDialog()
+            }
+        } message: {
+            if let message = viewModel.state.errorMessage {
+                Text(message)
+            }
+        }
+    }
+}
+
+private struct Overview: View {
+    let text: String
+
+    var body: some View {
+        VStack {
+            Text("Overview").bold()
+            Text(text)
+        }
+    }
+}
+
+private struct Information: View {
+    let title: String
+    let year: String
+    let rating: Double
+    let genres: String
+    let duration: String
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text(title + "(\(year))")
+                .font(.title2)
+                .fontWeight(.bold)
+                .frame(maxWidth: .infinity)
+                .lineLimit(1)
+
+            HStack {
+                Text(genres + " - " + duration)
+                    .font(.default)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .lineLimit(1)
+
+                RateView(stars: rating, spacing: 2)
+                    .frame(width: 120)
+            }
+        }
+    }
+}
+
+#Preview {
+    Information(
+        title: "This is some title, let's see how it goes",
+        year: "2023",
+        rating: 4.5,
+        genres: "Action/ Comedy",
+        duration: "1h 30m"
+    )
+}
+
+private struct DetailsImage: View {
+    let url: String
+
+    var body: some View {
+        AsyncImage(url: URL(string: BASE_BACKDROP_IMAGE_URL + url)) { image in
+            image.resizable()
+                .frame(maxWidth: .infinity)
+                .scaledToFit()
+        } placeholder: {
+            Image("movieBackdrop")
+                .frame(maxWidth: .infinity)
+                .scaledToFit()
+        }
+    }
+}

@@ -59,7 +59,7 @@ class MovieDSImpl: MoviesDS {
         }
     }
 
-    func get(id: String) async -> Result<MovieDetails, NetworkError> {
+    func get(id: Int) async -> Result<MovieDetails, NetworkError> {
         await runCatching {
             let movie: MovieDetailsDTO = try await network.get("movie/\(id)")
             return movie.toModel()
@@ -78,20 +78,13 @@ extension PageDto<MovieDto> {
 
 #Playground {
     Task {
-        let playing = await MovieDSImpl(
-            network: Network(
-                baseUrl: BASE_URL,
-                headers: ["Content-Type": "application/json"],
-                query: [
-                    "language": "en",
-                    "api_key": API_KEY,
-                ]
-            )
-        ).getNowPlaying(page: 1)
+        let details = await MovieDSImpl(
+            network: Network.getDefault()
+        ).get(id: 33)
 
-        switch playing {
-        case .success(let page):
-            print(page)
+        switch details {
+        case .success(let resut):
+            print(resut)
         case .failure(let error):
             print(error)
         }

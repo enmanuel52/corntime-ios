@@ -33,4 +33,22 @@ public struct MovieDetails {
     let video: Bool
     let voteAverage: Double
     let voteCount: Int
+
+    var releaseYear: String {
+        releaseDate.count > 3 ? releaseDate.substring(of: 0...3) : releaseDate
+    }
+
+    var formattedGenres: String {
+        genres.isEmpty
+            ? "Unavailable" : genres.map(\.name).joined(separator: "/")
+    }
+
+    var duration: String {
+        var result = ""
+        let hours = runtime / 60
+        result.append("\(hours) h ")
+        let minutes = runtime % 60
+        result.append("\(minutes) m")
+        return result
+    }
 }

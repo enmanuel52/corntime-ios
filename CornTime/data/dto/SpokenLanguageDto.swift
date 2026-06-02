@@ -16,8 +16,12 @@ struct SpokenLanguageDto: Codable {
         case englishName = "english_name"
         case iso6391 = "iso_639_1"
     }
-    
+
     func toModel() -> SpokenLanguage {
-        return SpokenLanguage(name: name, englishName: englishName, iso6391: iso6391)
+        return SpokenLanguage(
+            englishName: englishName,
+            iso6391: iso6391,
+            name: name
+        )
     }
 }
