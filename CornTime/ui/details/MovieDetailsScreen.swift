@@ -10,15 +10,27 @@ import SwiftUI
 struct MovieDetailsScreen: View {
     @State var viewModel: MovieDetailsVM
     let movieId: Int
+    
+    var showAlert: Binding<Bool> {
+        Binding(
+            get: { viewModel.state?.showAlert == true },
+            set: { newValue in
+                viewModel.state?.showAlert = newValue
+            }
+        )
+    }
+    var loading: Bool {
+        viewModel.state?.loading == true
+    }
 
     var body: some View {
         VStack {
-            if viewModel.state.loading {
+            if loading {
                 ProgressView("loading movies")
             }
 
             ScrollView {
-                if let details = viewModel.state.details {
+                if let details = viewModel.state?.details {
                     DetailsImage(url: details.backdropPath)
 
                     Information(
@@ -30,6 +42,8 @@ struct MovieDetailsScreen: View {
                     ).padding(.horizontal, AppDimensions.medium)
 
                     Overview(text: details.overview).padding(.horizontal, AppDimensions.medium)
+                    
+                    
                 }
             }
         }
@@ -39,12 +53,12 @@ struct MovieDetailsScreen: View {
                 await viewModel.fetchDetails(for: movieId)
             }
         }
-        .alert("Error", isPresented: $viewModel.state.showAlert) {
+        .alert("Error", isPresented: showAlert) {
             Button("Accept", role: .close) {
                 viewModel.dismissDialog()
             }
         } message: {
-            if let message = viewModel.state.errorMessage {
+            if let message = viewModel.state?.errorMessage {
                 Text(message)
             }
         }

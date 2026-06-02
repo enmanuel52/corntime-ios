@@ -5,43 +5,53 @@
 //  Created by Enmanuel on 6/1/26.
 //
 
+import Foundation
 import Observation
 
 @Observable
 class MovieDetailsVM {
 
-    let dataSource: MoviesDS
+    let getDetailsChainHandler: GetDetailsChainHandler
 
-    var state: MovieDetailsState = .init()
+    var state: MovieDetailsState? = nil
 
-    init(dataSource: MoviesDS) {
-        self.dataSource = dataSource
+    init(getDetailsChainHandler: GetDetailsChainHandler) {
+        self.getDetailsChainHandler = getDetailsChainHandler
     }
 
     func fetchDetails(for id: Int) async {
-        state.loading = true
+        state = .init(movieId: id)
 
-        let result = await dataSource.get(id: id)
-        switch result {
-        case .success(let details):
-            state.details = details
-        case .failure(let error):
-            state.errorMessage = error.message
+        if let uiState = state {
+            uiState.loading = true
+            do {
+                try await getDetailsChainHandler.invoke(uiState)
+            } catch let error as NetworkError {
+                uiState.errorMessage = error.message
+            } catch {
+                uiState.errorMessage = error.localizedDescription
+            }
+
+            uiState.loading = false
         }
-
-        state.loading = false
     }
 
     func dismissDialog() {
-        state.errorMessage = nil
+        state?.errorMessage = nil
     }
 }
 
 @Observable
 class MovieDetailsState {
+    let movieId: Int
     var details: MovieDetails? = nil
+    var credits: MovieCredits? = nil
     var loading = false
     var errorMessage: String? = nil
+
+    init(movieId: Int) {
+        self.movieId = movieId
+    }
 
     var showAlert: Bool {
         get {

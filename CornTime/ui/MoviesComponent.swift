@@ -22,7 +22,22 @@ class MoviesComponent: Component<MoviesDependency> {
         MoviesVM(dataSource: dependency.movieDS)
     }
 
+    var getCreditsChainHandler: GetMovieCreditsChainHandler {
+        GetMovieCreditsChainHandler(dataSource: dependency.movieDS)
+    }
+
+    var getMovieDetailsChainHandler: GetMovieDetailsChainHandler {
+        GetMovieDetailsChainHandler(
+            dataSource: dependency.movieDS,
+            getCreditsHandler: getCreditsChainHandler
+        )
+    }
+
+    var getDetailsChainHandler: GetDetailsChainHandler {
+        GetDetailsChainHandler(getDetailsHandler: getMovieDetailsChainHandler)
+    }
+
     var movieDetailsVM: MovieDetailsVM {
-        MovieDetailsVM(dataSource: dependency.movieDS)
+        MovieDetailsVM(getDetailsChainHandler: getDetailsChainHandler)
     }
 }

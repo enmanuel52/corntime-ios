@@ -65,6 +65,13 @@ class MovieDSImpl: MoviesDS {
             return movie.toModel()
         }
     }
+    
+    func getCredits(id: Int) async -> Result<MovieCredits, NetworkError> {
+        await runCatching{
+            let credits: MovieCreditsDto = try await network.get("movie/\(id)/credits")
+            return credits.toModel()
+        }
+    }
 }
 
 extension PageDto<MovieDto> {
