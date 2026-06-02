@@ -14,7 +14,7 @@ struct MoviesScreen: View {
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             if viewModel.state.loading {
-                ProgressView("loading movies")
+                ProgressView("Loading movies")
             }
 
             MovieRow(
@@ -59,16 +59,13 @@ struct MovieRow: View {
     let movies: [Movie]
     let onItem: (Int) -> Void
 
-    let width = 200.0
-    let height = 200.0 / 0.65
     @State var isExpanded: Bool = true
 
     var body: some View {
         if !movies.isEmpty {
             Section(label, isExpanded: $isExpanded) {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 8) {
-                        Spacer(minLength: 8).frame(height: height)  // the height was defined, otherwise the cards shink
+                    LazyHStack(spacing: AppDimensions.medium) {
                         ForEach(movies, id: \.id) { movie in
                             MovieItemCard(
                                 title: movie.title,
@@ -77,12 +74,21 @@ struct MovieRow: View {
                                 onItem: {
                                     onItem(movie.id)
                                 },
-                            ).frame(width: width)
+                            )
+                            .frame(width: 200)
+                            // content padding
+                            .padding(
+                                .leading,
+                                movie == movies.first ? AppDimensions.large : 0
+                            )
+                            .padding(
+                                .trailing,
+                                movie == movies.last ? AppDimensions.large : 0
+                            )
                         }
-                        Spacer(minLength: 8)
                     }
                 }
-            }
+            }.padding(.vertical, AppDimensions.medium)
         }
     }
 }
@@ -93,40 +99,33 @@ struct MovieItemCard: View {
     let voteAverage: Double
     let onItem: () -> Void
 
-    var rating: String { String(Int(voteAverage / 2)) }
+    var rating: CGFloat { voteAverage / 2.0 }
 
     var body: some View {
         VStack(alignment: .center) {
-
-            if let url = posterUrl {
-                AsyncImage(
-                    url: URL(string: BASE_POSTER_IMAGE_URL + url)
-                ) { image in
-                    image.resizable()
-                } placeholder: {
-                    Image("moviePoster").resizable()
-                }.modifier(PosterImageModifier())
-                    .onTapGesture {
-                        onItem()
+            Button {
+                onItem()
+            } label: {
+                if let url = posterUrl {
+                    AsyncImage(
+                        url: URL(string: BASE_POSTER_IMAGE_URL + url)
+                    ) { image in
+                        image.resizable()
+                    } placeholder: {
+                        Image("moviePoster").resizable()
                     }
 
-            } else {
-                Image("moviePoster")
-                    .resizable()
-                    .modifier(PosterImageModifier())
+                } else {
+                    Image("moviePoster")
+                        .resizable()
+                }
             }
+            .buttonStyle(.plain)
+            .modifier(PosterImageModifier())
 
-            HStack(alignment: .center) {
-                Text(title).font(.title3).lineLimit(1)
+            Text(title).font(.title3).lineLimit(1)
 
-                HStack(alignment: .center, spacing: 1) {
-                    Text(rating).font(.default)
-                    Image(systemName: "star.fill", ).resizable()
-                        .scaledToFit()
-                        .frame(width: 14)
-                        .foregroundColor(.yellow)
-                }.padding(.leading, 2).padding(.top, 1)
-            }
+            RateView(stars: rating).frame(width: 120)
         }
     }
 }

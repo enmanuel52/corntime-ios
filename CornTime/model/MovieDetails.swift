@@ -46,9 +46,9 @@ public struct MovieDetails {
     var duration: String {
         var result = ""
         let hours = runtime / 60
-        result.append("\(hours) h ")
+        result.append("\(hours)h ")
         let minutes = runtime % 60
-        result.append("\(minutes) m")
+        result.append("\(minutes)m")
         return result
     }
 }

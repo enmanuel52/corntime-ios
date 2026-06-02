@@ -27,13 +27,13 @@ struct MovieDetailsScreen: View {
                         rating: details.voteAverage / 2.0,
                         genres: details.formattedGenres,
                         duration: details.duration
-                    )
+                    ).padding(.horizontal, AppDimensions.medium)
 
-                    Overview(text: details.overview)
+                    Overview(text: details.overview).padding(.horizontal, AppDimensions.medium)
                 }
             }
         }
-        .navigationTitle("Details")
+        .navigationBarTitle("Details", displayMode: .inline)
         .onAppear {
             Task {
                 await viewModel.fetchDetails(for: movieId)
@@ -53,11 +53,20 @@ struct MovieDetailsScreen: View {
 
 private struct Overview: View {
     let text: String
+    
+    @State var isExpanded = false
 
     var body: some View {
         VStack {
             Text("Overview").bold()
-            Text(text)
+            Button{
+                isExpanded.toggle()
+            } label: {
+                Text(text)
+                    .lineLimit(isExpanded ? Int.max : 3)
+                    .animation(.default, value: isExpanded)
+            }
+            .buttonStyle(.plain)
         }
     }
 }
