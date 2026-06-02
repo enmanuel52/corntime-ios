@@ -77,14 +77,7 @@ struct MovieRow: View {
                             )
                             .frame(width: 200)
                             // content padding
-                            .padding(
-                                .leading,
-                                movie == movies.first ? AppDimensions.large : 0
-                            )
-                            .padding(
-                                .trailing,
-                                movie == movies.last ? AppDimensions.large : 0
-                            )
+                            .modifier(ContentPadding(item: movie, list: movies))
                         }
                     }
                 }
@@ -93,9 +86,26 @@ struct MovieRow: View {
     }
 }
 
+internal struct ContentPadding<Item: Hashable>: ViewModifier {
+    let item: Item
+    let list: [Item]
+
+    func body(content: Content) -> some View {
+        content
+            .padding(
+                .leading,
+                item == list.first ? AppDimensions.large : 0
+            )
+            .padding(
+                .trailing,
+                item == list.last ? AppDimensions.large : 0
+            )
+    }
+}
+
 struct MovieItemCard: View {
     let title: String
-    let posterUrl: String?
+    let posterUrl: String
     let voteAverage: Double
     let onItem: () -> Void
 
@@ -106,19 +116,7 @@ struct MovieItemCard: View {
             Button {
                 onItem()
             } label: {
-                if let url = posterUrl {
-                    AsyncImage(
-                        url: URL(string: BASE_POSTER_IMAGE_URL + url)
-                    ) { image in
-                        image.resizable()
-                    } placeholder: {
-                        Image("moviePoster").resizable()
-                    }
-
-                } else {
-                    Image("moviePoster")
-                        .resizable()
-                }
+                AppImage(url: BASE_POSTER_IMAGE_URL + posterUrl, placeholder: "moviePoster")
             }
             .buttonStyle(.plain)
             .modifier(PosterImageModifier())
@@ -130,10 +128,12 @@ struct MovieItemCard: View {
     }
 }
 
-struct PosterImageModifier: ViewModifier {
+internal struct PosterImageModifier: ViewModifier {
+    let aspectRatio: CGFloat = 0.65
+
     func body(content: Content) -> some View {
         content
-            .aspectRatio(aspectRatio, contentMode: .fit)
+            .aspectRatio(self.aspectRatio, contentMode: .fit)
             .cornerRadius(28)
             .shadow(radius: 8, x: 0, y: 8)
     }
@@ -142,7 +142,7 @@ struct PosterImageModifier: ViewModifier {
 #Preview {
     MovieItemCard(
         title: "hello",
-        posterUrl: nil,
+        posterUrl: "",
         voteAverage: 4.0,
         onItem: {}
     ).frame(width: 200)

@@ -10,7 +10,7 @@ import SwiftUI
 struct MovieDetailsScreen: View {
     @State var viewModel: MovieDetailsVM
     let movieId: Int
-    
+
     var showAlert: Binding<Bool> {
         Binding(
             get: { viewModel.state?.showAlert == true },
@@ -22,6 +22,8 @@ struct MovieDetailsScreen: View {
     var loading: Bool {
         viewModel.state?.loading == true
     }
+
+    @State var isOverviewExpanded = false
 
     var body: some View {
         VStack {
@@ -41,11 +43,29 @@ struct MovieDetailsScreen: View {
                         duration: details.duration
                     ).padding(.horizontal, AppDimensions.medium)
 
-                    Overview(text: details.overview).padding(.horizontal, AppDimensions.medium)
-                    
-                    
+                    Overview(
+                        text: details.overview,
+                        isExpanded: $isOverviewExpanded
+                    ).padding(
+                        .horizontal,
+                        AppDimensions.medium
+                    )
+                }
+
+                if let credits = viewModel.state?.credits {
+                    PersonRow(
+                        label: "Cast",
+                        persons: credits.castUi
+                    ) { _ in }
+
+                    PersonRow(
+                        label: "Crew",
+                        persons: credits.crewUi
+                    ) { _ in }
+
                 }
             }
+            .animation(.default, value: isOverviewExpanded)
         }
         .navigationBarTitle("Details", displayMode: .inline)
         .onAppear {
@@ -65,20 +85,77 @@ struct MovieDetailsScreen: View {
     }
 }
 
-private struct Overview: View {
-    let text: String
-    
-    @State var isExpanded = false
+private struct PersonRow: View {
+    let label: String
+    let persons: [PersonUi]
+    let onClick: (PersonUi) -> Void
+
+    init(
+        label: String,
+        persons: [PersonUi],
+        onClick: @escaping (PersonUi) -> Void
+    ) {
+        self.label = label
+        self.persons = Array(Set(persons))
+        self.onClick = onClick
+    }
+
+    var body: some View {
+        Section(label) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: AppDimensions.medium) {
+                    ForEach(persons) { person in
+                        ActorItem(
+                            person: person,
+                            onClick: {
+                                onClick(person)
+                            }
+                        ).frame(width: 160)
+                            .modifier(
+                                ContentPadding(item: person, list: persons)
+                            )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct ActorItem: View {
+    let person: PersonUi
+    let onClick: () -> Void
 
     var body: some View {
         VStack {
-            Text("Overview").bold()
-            Button{
+            Button {
+                onClick()
+            } label: {
+                AppImage(
+                    url: BASE_POSTER_IMAGE_URL + person.profilePath,
+                    placeholder: "personPoster"
+                )
+            }
+            .buttonStyle(.plain)
+            .modifier(PosterImageModifier())
+
+            Text(person.name).lineLimit(1)
+        }
+    }
+
+}
+
+private struct Overview: View {
+    let text: String
+
+    @Binding var isExpanded: Bool
+
+    var body: some View {
+        Section("Overview") {
+            Button {
                 isExpanded.toggle()
             } label: {
                 Text(text)
                     .lineLimit(isExpanded ? Int.max : 3)
-                    .animation(.default, value: isExpanded)
             }
             .buttonStyle(.plain)
         }

@@ -64,3 +64,32 @@ class MovieDetailsState {
         }
     }
 }
+
+extension Crew {
+    var toPerson: PersonUi {
+        PersonUi(id: id, name: name, profilePath: profilePath ?? "")
+    }
+}
+
+extension Cast {
+    var toPerson: PersonUi {
+        PersonUi(id: id, name: name, profilePath: profilePath ?? "")
+    }
+}
+
+extension MovieCredits{
+    
+    var crewUi: [PersonUi] {
+        crew.map(\.toPerson)
+    }
+    
+    var castUi: [PersonUi] {
+        cast.map(\.toPerson)
+    }
+}
+
+struct PersonUi: Identifiable, Hashable {
+    let id: Int
+    let name: String
+    let profilePath: String
+}

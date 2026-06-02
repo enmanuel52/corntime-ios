@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Movie: Equatable {
+public struct Movie: Hashable {
     let adult: Bool
     let backdropPath: String?
     let genreIds: [Int]
