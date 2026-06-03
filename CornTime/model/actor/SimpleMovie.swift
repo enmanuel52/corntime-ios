@@ -7,9 +7,10 @@
 
 import Foundation
 
-public struct KnownMovie{
-    let id: Int
+public struct SimpleMovie: Identifiable{
+    public let id: Int
     let posterPath: String?
+    let backdropPath: String?
     let title: String
     let voteAverage: Double
 }

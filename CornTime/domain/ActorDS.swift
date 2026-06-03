@@ -10,5 +10,5 @@ import Foundation
 public protocol ActorDS{
     func get(id: Int) async -> Result<ActorDetails, NetworkError>
     
-    func getKnownMovies(actorId: Int) async -> Result<[KnownMovie], NetworkError>
+    func getKnownMovies(actorId: Int) async -> Result<[SimpleMovie], NetworkError>
 }

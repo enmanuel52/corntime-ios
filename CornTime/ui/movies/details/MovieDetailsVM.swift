@@ -88,8 +88,13 @@ extension MovieCredits{
     }
 }
 
-struct PersonUi: Identifiable, Hashable {
+struct PersonUi: Identifiable, Hashable, Comparable {
+    static func < (lhs: PersonUi, rhs: PersonUi) -> Bool {
+        lhs.popularity < rhs.popularity
+    }
+    
     let id: Int
     let name: String
     let profilePath: String
+    let popularity: Double = 0.0
 }

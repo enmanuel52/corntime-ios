@@ -7,9 +7,10 @@
 
 import Foundation
 
-struct KnownMovieDto: Codable {
+struct KnownMovieDto: Codable, Hashable {
     let id: Int
     let posterPath: String?
+    let backdropPath: String?
     let title: String
     let voteAverage: Double
 
@@ -17,12 +18,14 @@ struct KnownMovieDto: Codable {
         case id, title
         case posterPath = "poster_path"
         case voteAverage = "vote_average"
+        case backdropPath = "backdrop_path"
     }
 
-    func toModel() -> KnownMovie {
-        return KnownMovie(
+    func toModel() -> SimpleMovie {
+        return SimpleMovie(
             id: id,
             posterPath: posterPath,
+            backdropPath: backdropPath,
             title: title,
             voteAverage: voteAverage
         )
@@ -30,9 +33,10 @@ struct KnownMovieDto: Codable {
 }
 
 struct KnownMovieDtoWrapper: Codable {
-    let movies: [KnownMovieDto]
-    
-    enum CodingKeys: String, CodingKey {
-        case movies = "cast"
+    let cast: [KnownMovieDto]
+    let crew: [KnownMovieDto]
+
+    var movies: [KnownMovieDto] {
+        Array(Set(cast + crew))
     }
 }

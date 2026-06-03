@@ -29,7 +29,7 @@ struct RateView: View {
                         let itemPercent = 1.0 - (Double(i) - stars)
                         GeometryReader { geometry in
                             Image(systemName: "star.fill")
-                                .unframedStarModifier(.gray)
+                                .unframedStarModifier(.yellow)
                                 .clipShape(
                                     Rectangle().size(
                                         width: geometry.size.width
@@ -62,6 +62,6 @@ extension Image {
 }
 
 #Preview {
-    RateView(stars: 4.3)
+    RateView(stars: 3.6)
         .frame(width: 250)
 }

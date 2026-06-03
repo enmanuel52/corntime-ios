@@ -24,8 +24,6 @@ struct MovieDetailsScreen: View {
         viewModel.state?.loading == true
     }
 
-    @State var isOverviewExpanded = false
-
     var body: some View {
         VStack {
             if loading {
@@ -46,7 +44,6 @@ struct MovieDetailsScreen: View {
 
                     Overview(
                         text: details.overview,
-                        isExpanded: $isOverviewExpanded
                     ).padding(
                         .horizontal,
                         AppDimensions.medium
@@ -63,10 +60,8 @@ struct MovieDetailsScreen: View {
                         label: "Crew",
                         persons: credits.crewUi
                     ) { navToActorDetails($0.id) }
-
                 }
             }
-            .animation(.default, value: isOverviewExpanded)
         }
         .navigationBarTitle("Details", displayMode: .inline)
         .onAppear {
@@ -147,16 +142,16 @@ private struct ActorItem: View {
 
 private struct Overview: View {
     let text: String
-
-    @Binding var isExpanded: Bool
+    @State var isOverviewExpanded = false
 
     var body: some View {
         Section("Overview") {
             Button {
-                isExpanded.toggle()
+                withAnimation { isOverviewExpanded.toggle() }
             } label: {
                 Text(text)
-                    .lineLimit(isExpanded ? Int.max : 3)
+                    .font(.caption)
+                    .lineLimit(isOverviewExpanded ? Int.max : 3)
             }
             .buttonStyle(.plain)
         }

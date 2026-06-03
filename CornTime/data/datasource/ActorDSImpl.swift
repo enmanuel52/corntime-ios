@@ -22,7 +22,7 @@ class ActorDSImpl: ActorDS {
     }
 
     func getKnownMovies(actorId: Int) async -> Result<
-        [KnownMovie], NetworkError
+        [SimpleMovie], NetworkError
     > {
         await runCatching {
             let wrapper: KnownMovieDtoWrapper = try await network.get(

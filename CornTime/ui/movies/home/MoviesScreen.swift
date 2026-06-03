@@ -142,7 +142,7 @@ internal struct PosterImageModifier: ViewModifier {
 #Preview {
     MovieItemCard(
         title: "hello",
-        posterUrl: "",
+        posterUrl: "/54roTwbX9fltg85zjsmrooXAs12.jpg",
         voteAverage: 4.0,
         onItem: {}
     ).frame(width: 200)

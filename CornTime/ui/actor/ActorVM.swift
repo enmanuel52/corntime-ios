@@ -42,9 +42,9 @@ class ActorVM {
 
 @Observable
 class ActorDetailsState {
-    var actorId: Int = -1
+    var actorId = -1
     var details: ActorDetails? = nil
-    var knownMovies = [KnownMovie]()
+    var knownMovies = [SimpleMovie]()
     var loading = false
     var errorMessage: String? = nil
 

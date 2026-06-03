@@ -25,22 +25,11 @@
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
-/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-		34E3DE232FCA4C56007D2A8B /* Exceptions for "CornTime" folder in "Compile Sources" phase from "CornTime" target */ = {
-			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
-			buildPhase = 348545352FC9FCBE00725ED8 /* Sources */;
-			membershipExceptions = (
-				README.md,
-			);
-		};
-/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3485453B2FC9FCBE00725ED8 /* CornTime */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				34E3DE222FCA4C56007D2A8B /* Exceptions for "CornTime" folder in "CornTime" target */,
-				34E3DE232FCA4C56007D2A8B /* Exceptions for "CornTime" folder in "Compile Sources" phase from "CornTime" target */,
 			);
 			path = CornTime;
 			sourceTree = "<group>";
@@ -154,6 +143,7 @@
 /* Begin PBXShellScriptBuildPhase section */
 		34E3DE622FCCF217007D2A8B /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 12;
 			files = (
 			);
