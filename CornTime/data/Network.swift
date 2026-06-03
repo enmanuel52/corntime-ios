@@ -80,9 +80,14 @@ class Network {
             }
         }
 
-        guard let decoded = try? JSONDecoder().decode(T.self, from: data)
-        else {
-
+        let decoded: T
+        do{
+            decoded = try JSONDecoder().decode(T.self, from: data)
+        } catch let error as DecodingError {
+            print(error.debugDescription)
+            throw NetworkError.parsingError
+        } catch{
+            print(error.localizedDescription)
             throw NetworkError.parsingError
         }
 

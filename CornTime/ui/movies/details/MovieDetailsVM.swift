@@ -11,11 +11,11 @@ import Observation
 @Observable
 class MovieDetailsVM {
 
-    let getDetailsChainHandler: GetDetailsChainHandler
+    let getDetailsChainHandler: GetAllMovieDetailsChainHandler
 
     var state: MovieDetailsState? = nil
 
-    init(getDetailsChainHandler: GetDetailsChainHandler) {
+    init(getDetailsChainHandler: GetAllMovieDetailsChainHandler) {
         self.getDetailsChainHandler = getDetailsChainHandler
     }
 

@@ -16,4 +16,8 @@ class NetworkComponent {
     public var movieDS: MoviesDS {
         MovieDSImpl(network: network)
     }
+
+    public var actorDS: ActorDS {
+        ActorDSImpl(network: network)
+    }
 }

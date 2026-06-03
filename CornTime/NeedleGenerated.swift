@@ -1,9 +1,7 @@
 
 
-import Combine
 import Foundation
 import NeedleFoundation
-import SwiftUI
 
 // swiftlint:disable unused_declaration
 private let needleDependenciesHash : String? = nil
@@ -31,6 +29,19 @@ private class MoviesDependency4b24739a13b3ceeb0a92Provider: MoviesDependency {
 private func factory5055020a2e7bd23cad33b3a8f24c1d289f2c0f2e(_ component: NeedleFoundation.Scope) -> AnyObject {
     return MoviesDependency4b24739a13b3ceeb0a92Provider(rootComponent: parent1(component) as! RootComponent)
 }
+private class ActorDependency726ea65091b44ea857e0Provider: ActorDependency {
+    var actorDS: ActorDS {
+        return rootComponent.actorDS
+    }
+    private let rootComponent: RootComponent
+    init(rootComponent: RootComponent) {
+        self.rootComponent = rootComponent
+    }
+}
+/// ^->RootComponent->ActorComponent
+private func factoryd0eeb17f4e19da750996b3a8f24c1d289f2c0f2e(_ component: NeedleFoundation.Scope) -> AnyObject {
+    return ActorDependency726ea65091b44ea857e0Provider(rootComponent: parent1(component) as! RootComponent)
+}
 
 #else
 extension MoviesComponent: NeedleFoundation.Registration {
@@ -38,10 +49,16 @@ extension MoviesComponent: NeedleFoundation.Registration {
         keyPathToName[\MoviesDependency.movieDS] = "movieDS-MoviesDS"
     }
 }
+extension ActorComponent: NeedleFoundation.Registration {
+    public func registerItems() {
+        keyPathToName[\ActorDependency.actorDS] = "actorDS-ActorDS"
+    }
+}
 extension RootComponent: NeedleFoundation.Registration {
     public func registerItems() {
 
         localTable["movieDS-MoviesDS"] = { [unowned self] in self.movieDS as Any }
+        localTable["actorDS-ActorDS"] = { [unowned self] in self.actorDS as Any }
     }
 }
 
@@ -61,6 +78,7 @@ private func registerProviderFactory(_ componentPath: String, _ factory: @escapi
 
 @inline(never) private func register1() {
     registerProviderFactory("^->RootComponent->MoviesComponent", factory5055020a2e7bd23cad33b3a8f24c1d289f2c0f2e)
+    registerProviderFactory("^->RootComponent->ActorComponent", factoryd0eeb17f4e19da750996b3a8f24c1d289f2c0f2e)
     registerProviderFactory("^->RootComponent", factoryEmptyDependencyProvider)
 }
 #endif

@@ -33,8 +33,8 @@ class MoviesComponent: Component<MoviesDependency> {
         )
     }
 
-    var getDetailsChainHandler: GetDetailsChainHandler {
-        GetDetailsChainHandler(getDetailsHandler: getMovieDetailsChainHandler)
+    var getDetailsChainHandler: GetAllMovieDetailsChainHandler {
+        GetAllMovieDetailsChainHandler(getDetailsHandler: getMovieDetailsChainHandler)
     }
 
     var movieDetailsVM: MovieDetailsVM {

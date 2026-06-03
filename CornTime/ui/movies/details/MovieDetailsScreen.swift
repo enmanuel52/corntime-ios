@@ -10,6 +10,7 @@ import SwiftUI
 struct MovieDetailsScreen: View {
     @State var viewModel: MovieDetailsVM
     let movieId: Int
+    let navToActorDetails: (Int) -> Void
 
     var showAlert: Binding<Bool> {
         Binding(
@@ -56,12 +57,12 @@ struct MovieDetailsScreen: View {
                     PersonRow(
                         label: "Cast",
                         persons: credits.castUi
-                    ) { _ in }
+                    ) { navToActorDetails($0.id) }
 
                     PersonRow(
                         label: "Crew",
                         persons: credits.crewUi
-                    ) { _ in }
+                    ) { navToActorDetails($0.id) }
 
                 }
             }

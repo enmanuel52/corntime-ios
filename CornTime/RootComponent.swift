@@ -19,9 +19,16 @@ class RootComponent: BootstrapComponent {
     public var movieDS: MoviesDS {
         shared { networkComponent.movieDS }
     }
+    public var actorDS: ActorDS {
+        shared { networkComponent.actorDS }
+    }
 
     // views
     var moviesComponent: MoviesComponent {
         MoviesComponent(parent: self)
+    }
+    
+    var actorComponent: ActorComponent {
+        ActorComponent(parent: self)
     }
 }

@@ -7,13 +7,13 @@
 
 import Foundation
 
-class GetDetailsChainHandler: ChainHandler {
+class GetAllMovieDetailsChainHandler: ChainHandler {
     typealias Request = MovieDetailsState
     typealias Next = GetMovieDetailsChainHandler
 
-    let getDetailsHandler: GetMovieDetailsChainHandler
+    let getDetailsHandler: Next
 
-    init(getDetailsHandler: GetMovieDetailsChainHandler) {
+    init(getDetailsHandler: Next) {
         self.getDetailsHandler = getDetailsHandler
     }
 
@@ -28,9 +28,9 @@ class GetMovieDetailsChainHandler: ChainHandler {
     typealias Next = GetMovieCreditsChainHandler
 
     let dataSource: MoviesDS
-    let getCreditsHandler: GetMovieCreditsChainHandler
+    let getCreditsHandler: Next
 
-    init(dataSource: MoviesDS, getCreditsHandler: GetMovieCreditsChainHandler) {
+    init(dataSource: MoviesDS, getCreditsHandler: Next) {
         self.dataSource = dataSource
         self.getCreditsHandler = getCreditsHandler
     }

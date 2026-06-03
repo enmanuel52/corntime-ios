@@ -10,6 +10,9 @@ import SwiftUI
 
 @main
 struct CornTimeApp: App {
+    var root: RootComponent{
+        RootComponent()
+    }
 
     init() {
         registerProviderFactories()
@@ -18,7 +21,8 @@ struct CornTimeApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(
-                moviesComponent: RootComponent().moviesComponent
+                moviesComponent: root.moviesComponent,
+                actorComponent: root.actorComponent
             )
         }
     }
