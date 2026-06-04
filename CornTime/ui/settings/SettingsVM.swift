@@ -28,14 +28,33 @@ class SettingsVM {
     }
     
     private func observePreferences() {
-        let _ = preferences.userPublisher.assign(to: \.user, on: state)
+        let _ = preferences.userPublisher.assign(to: \.userPref, on: state)
             .store(in: &cancellables)
+    }
+    
+    func dismissDialog() {
+        state.errorMessage = nil
     }
 }
 
 @Observable
 class SettingsState{
-    var user: UserPref = .init()
+    var userPref: UserPref = .init()
     var loading = false
     var errorMessage: String? = nil
+    
+    var user: User? {
+        userPref.user
+    }
+    
+    var showAlert: Bool {
+        get {
+            errorMessage != nil
+        }
+        set {
+            if !newValue {
+                errorMessage = nil
+            }
+        }
+    }
 }

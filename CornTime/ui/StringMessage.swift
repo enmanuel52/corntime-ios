@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension NetworkError{
+extension NetworkError {
     var message: String {
         switch self {
         case .unauthorized:
@@ -16,6 +16,19 @@ extension NetworkError{
             return "Invalid data"
         case .unknown:
             return "Unknown error"
+        }
+    }
+}
+
+extension Theme {
+    var message: String {
+        switch self {
+        case .light:
+            return "Light"
+        case .dark:
+            return "Dark"
+        case .system:
+            return "System"
         }
     }
 }

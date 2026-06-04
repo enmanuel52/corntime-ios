@@ -12,13 +12,12 @@ private let userPrefKey = "userPref"
 
 class PreferencesDSImpl: PreferencesDS {
     private let _userPublisher = CurrentValueSubject<UserPref, Never>(
-        UserDefaults.standard.userPref
+        UserDefaults.standard.userPref.toModel()
     )
     private var cancellable: AnyCancellable? = nil
 
     init() {
         //        logUserDefaults()
-        _userPublisher.send(UserDefaults.standard.userPref)
         observeUserPublisher()
     }
 
@@ -38,13 +37,13 @@ class PreferencesDSImpl: PreferencesDS {
 
     // it triggers only on change
     private func observeUserPublisher() {
-        let publisher: AnyPublisher<UserPref, Never> = NotificationCenter
+        let publisher: AnyPublisher<UserPrefDto, Never> = NotificationCenter
             .default.publisher(for: UserDefaults.didChangeNotification)
             .map { _ in UserDefaults.standard.userPref }
             .removeDuplicates()
             .eraseToAnyPublisher()
 
-        cancellable = publisher.sink { self._userPublisher.send($0) }
+        cancellable = publisher.sink { self._userPublisher.send($0.toModel()) }
     }
 
     fileprivate func logUserDefaults() {
@@ -58,7 +57,7 @@ class PreferencesDSImpl: PreferencesDS {
 }
 
 extension UserDefaults {
-    var userPref: UserPref {
+    var userPref: UserPrefDto {
         (try? Preferences.get(userPrefKey)) ?? .init()
     }
 }

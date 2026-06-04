@@ -7,6 +7,6 @@
 
 import Foundation
 
-enum Theme: String, Codable{
+enum Theme: String, Codable, CaseIterable{
     case dark, light, system
 }
