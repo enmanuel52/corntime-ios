@@ -27,6 +27,10 @@ class SettingsVM {
         preferences.setTheme(theme)
     }
     
+    func logout() {
+        preferences.clear()
+    }
+    
     private func observePreferences() {
         let _ = preferences.userPublisher.assign(to: \.userPref, on: state)
             .store(in: &cancellables)

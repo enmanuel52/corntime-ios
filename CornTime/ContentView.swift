@@ -19,22 +19,24 @@ struct ContentView: View {
     var body: some View {
 
         TabView {
-            
             Tab("Movies", systemImage: "movieclapper") {
                 NavigationStack(path: $navigation) {
                     MoviesScreen(viewModel: root.movies.moviesVM) { movieId in
                         navigation.append(.movieDetails(movieId))
                     }
+                    .toolbar(navigation.isEmpty ? .visible : .hidden, for: .tabBar)
                     .navigationDestination(root: root) { navigation.append($0) }
                 }
             }
             
             Tab("Settings", systemImage: "gear") {
                 NavigationStack(path: $navigation) {
-                    SettingsScreen(viewModel: root.settingsVM)
-                        .navigationDestination(root: root) {
-                            navigation.append($0)
-                        }
+                    SettingsScreen(viewModel: root.settingsVM) {
+                        navigation.append(.login)
+                    }
+                    .navigationDestination(root: root) {
+                        navigation.append($0)
+                    }
                 }
             }
         }
@@ -69,6 +71,8 @@ extension View {
                 ) { movieId in
                     onNavigate(.movieDetails(movieId))
                 }
+            case .login:
+                LoginScreen(viewModel: root.auth.loginVM)
             }
         }
     }

@@ -13,4 +13,6 @@ protocol PreferencesDS {
     var userPublisher: CurrentValueSubject<UserPref, Never> { get }
     
     func setTheme(_ theme: Theme)
+    
+    func clear()
 }

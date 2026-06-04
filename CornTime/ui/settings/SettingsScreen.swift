@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SettingsScreen: View {
     @State var viewModel: SettingsVM
+    let navToLogin: () -> Void
 
     var theme: Binding<Theme> {
         Binding(
@@ -23,9 +24,7 @@ struct SettingsScreen: View {
                 if let user = viewModel.state.user {
                     UserRow(user: user)
                 } else {
-                    Button("Log in") {
-
-                    }
+                    Button("Log in", action: navToLogin)
                 }
             }
 

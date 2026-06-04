@@ -22,6 +22,9 @@ class RootComponent: BootstrapComponent {
     public var actorDS: ActorDS {
         shared { networkComponent.actorDS }
     }
+    public var authDS: AuthDS {
+        shared { networkComponent.authDS }
+    }
     public var preferencesDS: PreferencesDS {
         shared { PreferencesDSImpl() }
     }
@@ -33,6 +36,10 @@ class RootComponent: BootstrapComponent {
 
     var actor: ActorComponent {
         ActorComponent(parent: self)
+    }
+    
+    var auth: AuthComponent {
+        AuthComponent(parent: self)
     }
     
     var settingsVM: SettingsVM {

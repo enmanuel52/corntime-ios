@@ -38,6 +38,24 @@ class Network {
         return try await proceed(request)
     }
 
+    func post<T: Codable>(
+        _ endPoint: String,
+        body: Encodable,
+        query: [String: String] = [:],
+        headers: [String: String] = [:]
+    ) async throws -> T {
+
+        let url = try buildURL(endPoint, query: query)
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.httpBody = try? JSONEncoder().encode(body)
+
+        request.addHeaders(baseHeaders, headers)
+
+        return try await proceed(request)
+    }
+
     private func buildURL(
         _ endPoint: String,
         query: [String: String] = [:],

@@ -9,4 +9,5 @@ enum Route: Hashable{
 //    case home -> movies
     case movieDetails(Int)
     case actorDetails(Int)
+    case login
 }

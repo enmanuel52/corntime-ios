@@ -16,6 +16,22 @@ private func parent1(_ component: NeedleFoundation.Scope) -> NeedleFoundation.Sc
 
 #if !NEEDLE_DYNAMIC
 
+private class AuthDependency72382e2b19321dcd0a99Provider: AuthDependency {
+    var preferencesDS: PreferencesDS {
+        return rootComponent.preferencesDS
+    }
+    var authDS: AuthDS {
+        return rootComponent.authDS
+    }
+    private let rootComponent: RootComponent
+    init(rootComponent: RootComponent) {
+        self.rootComponent = rootComponent
+    }
+}
+/// ^->RootComponent->AuthComponent
+private func factoryfef8ce3e5d7a6687fadeb3a8f24c1d289f2c0f2e(_ component: NeedleFoundation.Scope) -> AnyObject {
+    return AuthDependency72382e2b19321dcd0a99Provider(rootComponent: parent1(component) as! RootComponent)
+}
 private class MoviesDependency4b24739a13b3ceeb0a92Provider: MoviesDependency {
     var movieDS: MoviesDS {
         return rootComponent.movieDS
@@ -44,6 +60,12 @@ private func factoryd0eeb17f4e19da750996b3a8f24c1d289f2c0f2e(_ component: Needle
 }
 
 #else
+extension AuthComponent: NeedleFoundation.Registration {
+    public func registerItems() {
+        keyPathToName[\AuthDependency.preferencesDS] = "preferencesDS-PreferencesDS"
+        keyPathToName[\AuthDependency.authDS] = "authDS-AuthDS"
+    }
+}
 extension MoviesComponent: NeedleFoundation.Registration {
     public func registerItems() {
         keyPathToName[\MoviesDependency.movieDS] = "movieDS-MoviesDS"
@@ -59,6 +81,7 @@ extension RootComponent: NeedleFoundation.Registration {
 
         localTable["movieDS-MoviesDS"] = { [unowned self] in self.movieDS as Any }
         localTable["actorDS-ActorDS"] = { [unowned self] in self.actorDS as Any }
+        localTable["authDS-AuthDS"] = { [unowned self] in self.authDS as Any }
         localTable["preferencesDS-PreferencesDS"] = { [unowned self] in self.preferencesDS as Any }
     }
 }
@@ -78,6 +101,7 @@ private func registerProviderFactory(_ componentPath: String, _ factory: @escapi
 #if !NEEDLE_DYNAMIC
 
 @inline(never) private func register1() {
+    registerProviderFactory("^->RootComponent->AuthComponent", factoryfef8ce3e5d7a6687fadeb3a8f24c1d289f2c0f2e)
     registerProviderFactory("^->RootComponent->MoviesComponent", factory5055020a2e7bd23cad33b3a8f24c1d289f2c0f2e)
     registerProviderFactory("^->RootComponent->ActorComponent", factoryd0eeb17f4e19da750996b3a8f24c1d289f2c0f2e)
     registerProviderFactory("^->RootComponent", factoryEmptyDependencyProvider)

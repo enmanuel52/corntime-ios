@@ -34,6 +34,10 @@ class PreferencesDSImpl: PreferencesDS {
         userPref.theme = theme
         try! Preferences.set(userPrefKey, value: userPref)
     }
+    
+    func clear() {
+        Preferences.remove(userPrefKey)
+    }
 
     // it triggers only on change
     private func observeUserPublisher() {

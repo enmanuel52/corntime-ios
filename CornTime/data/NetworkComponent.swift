@@ -20,4 +20,8 @@ class NetworkComponent {
     public var actorDS: ActorDS {
         ActorDSImpl(network: network)
     }
+    
+    public var authDS: AuthDS {
+        AuthDSImpl(network: network)
+    }
 }
