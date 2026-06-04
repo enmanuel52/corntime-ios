@@ -10,50 +10,67 @@ import SwiftUI
 
 struct ContentView: View {
     let root: RootComponent
-    
+
     @State var cancellables: Set<AnyCancellable> = []
-    
+
     @State var navigation = [Route]()
     @State var userPref = UserPref.init()
 
     var body: some View {
-        NavigationStack(path: $navigation) {
-            TabView {
-                Tab("Movies", systemImage: "movieclapper") {
+
+        TabView {
+            
+            Tab("Movies", systemImage: "movieclapper") {
+                NavigationStack(path: $navigation) {
                     MoviesScreen(viewModel: root.movies.moviesVM) { movieId in
                         navigation.append(.movieDetails(movieId))
                     }
+                    .navigationDestination(root: root) { navigation.append($0) }
                 }
-                Tab("Settings", systemImage: "gear") {
+            }
+            
+            Tab("Settings", systemImage: "gear") {
+                NavigationStack(path: $navigation) {
                     SettingsScreen(viewModel: root.settingsVM)
+                        .navigationDestination(root: root) {
+                            navigation.append($0)
+                        }
                 }
             }
-            .navigationDestination(for: Route.self) { route in
-                switch route {
-                case .movieDetails(let movieId):
-                    MovieDetailsScreen(
-                        viewModel: root.movies.movieDetailsVM,
-                        movieId: movieId
-                    ) { actorId in
-                        navigation.append(.actorDetails(actorId))
-                    }
-                case .actorDetails(let actorId):
-                    ActorScreen(
-                        actorId: actorId,
-                        viewModel: root.actor.actorVM
-                    ) { movieId in
-                        navigation.append(.movieDetails(movieId))
-                    }
-                }
-            }
-            .onAppear(perform: observePreferences)
-            .preferredColorScheme(userPref.theme.colorScheme)
         }
+        .onAppear(perform: observePreferences)
+        .preferredColorScheme(userPref.theme.colorScheme)
     }
 
     fileprivate func observePreferences() {
         root.preferencesDS.userPublisher.assign(to: \.userPref, on: self)
             .store(in: &cancellables)
+    }
+}
+
+extension View {
+    func navigationDestination(
+        root: RootComponent,
+        onNavigate: @escaping (Route) -> Void
+    ) -> some View {
+        navigationDestination(for: Route.self) { route in
+            switch route {
+            case .movieDetails(let movieId):
+                MovieDetailsScreen(
+                    viewModel: root.movies.movieDetailsVM,
+                    movieId: movieId
+                ) { actorId in
+                    onNavigate(.actorDetails(actorId))
+                }
+            case .actorDetails(let actorId):
+                ActorScreen(
+                    actorId: actorId,
+                    viewModel: root.actor.actorVM
+                ) { movieId in
+                    onNavigate(.movieDetails(movieId))
+                }
+            }
+        }
     }
 }
 
