@@ -11,6 +11,6 @@ extension String {
     func substring(of range: ClosedRange<Int>) -> String {
         let start = index(startIndex, offsetBy: range.lowerBound)
         let end = index(startIndex, offsetBy: range.upperBound)
-        return String(self[start..<end])
+        return String(self[start...end])
     }
 }

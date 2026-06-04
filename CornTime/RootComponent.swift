@@ -22,13 +22,20 @@ class RootComponent: BootstrapComponent {
     public var actorDS: ActorDS {
         shared { networkComponent.actorDS }
     }
+    public var preferencesDS: PreferencesDS {
+        shared { PreferencesDSImpl() }
+    }
 
     // views
-    var moviesComponent: MoviesComponent {
+    var movies: MoviesComponent {
         MoviesComponent(parent: self)
     }
-    
-    var actorComponent: ActorComponent {
+
+    var actor: ActorComponent {
         ActorComponent(parent: self)
+    }
+    
+    var settingsVM: SettingsVM {
+        SettingsVM(preferences: preferencesDS)
     }
 }

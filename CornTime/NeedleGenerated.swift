@@ -59,6 +59,7 @@ extension RootComponent: NeedleFoundation.Registration {
 
         localTable["movieDS-MoviesDS"] = { [unowned self] in self.movieDS as Any }
         localTable["actorDS-ActorDS"] = { [unowned self] in self.actorDS as Any }
+        localTable["preferencesDS-PreferencesDS"] = { [unowned self] in self.preferencesDS as Any }
     }
 }
 

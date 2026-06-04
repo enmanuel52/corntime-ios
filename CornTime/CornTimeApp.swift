@@ -20,10 +20,7 @@ struct CornTimeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView(
-                moviesComponent: root.moviesComponent,
-                actorComponent: root.actorComponent
-            )
+            ContentView(root: root)
         }
     }
 }

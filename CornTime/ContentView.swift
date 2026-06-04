@@ -8,20 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
-    let moviesComponent: MoviesComponent
-    let actorComponent: ActorComponent
+    let root: RootComponent
+    
     @State var navigation = [Route]()
 
     var body: some View {
         NavigationStack(path: $navigation) {
-            MoviesScreen(viewModel: moviesComponent.moviesVM) { movieId in
-                navigation.append(.movieDetails(movieId))
+            TabView {
+                Tab("Movies", systemImage: "movieclapper"){
+                    MoviesScreen(viewModel: root.movies.moviesVM) { movieId in
+                        navigation.append(.movieDetails(movieId))
+                    }
+                }
+                Tab("Settings", systemImage: "gear"){
+                    SettingsScreen(viewModel: root.settingsVM)
+                }
             }
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .movieDetails(let movieId):
                     MovieDetailsScreen(
-                        viewModel: moviesComponent.movieDetailsVM,
+                        viewModel: root.movies.movieDetailsVM,
                         movieId: movieId
                     ) { actorId in
                         navigation.append(.actorDetails(actorId))
@@ -29,7 +36,7 @@ struct ContentView: View {
                 case .actorDetails(let actorId):
                     ActorScreen(
                         actorId: actorId,
-                        viewModel: actorComponent.actorVM
+                        viewModel: root.actor.actorVM
                     ) { movieId in
                         navigation.append(.movieDetails(movieId))
                     }

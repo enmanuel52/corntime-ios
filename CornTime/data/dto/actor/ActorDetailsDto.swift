@@ -21,7 +21,7 @@ struct ActorDetailsDto: Codable {
     let name: String
     let placeOfBirth: String?
     let popularity: Double
-    let profilePath: String
+    let profilePath: String?
     
     enum CodingKeys: String, CodingKey {
         case adult, biography, birthday, gender, homepage, id, name, popularity, deathday
@@ -48,7 +48,7 @@ struct ActorDetailsDto: Codable {
             name: name,
             placeOfBirth: placeOfBirth ?? "",
             popularity: popularity,
-            profilePath: profilePath
+            profilePath: profilePath ?? "",
         )
     }
 }
