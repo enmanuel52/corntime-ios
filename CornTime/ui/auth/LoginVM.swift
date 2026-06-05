@@ -24,6 +24,7 @@ class LoginVM{
         
         do{
             try await loginChainHandler.invoke(state)
+            state.succeed = true
         } catch let error as NetworkError {
             state.errorMessage = error.message
         }catch{
@@ -44,6 +45,7 @@ class LoginState {
     var token: String = ""
     var loading = false
     var errorMessage: String? = nil
+    var succeed = false
 
     var request: CreateSession {
         CreateSession(

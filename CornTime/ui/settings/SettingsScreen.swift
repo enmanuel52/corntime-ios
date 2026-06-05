@@ -41,7 +41,7 @@ struct SettingsScreen: View {
             if viewModel.state.user != nil {
                 Section {
                     Button {
-                        viewModel.dismissDialog()
+                        viewModel.logout()
                     } label: {
                         Text("Log out").foregroundColor(.red)
                     }
@@ -59,7 +59,7 @@ struct SettingsScreen: View {
             if let message = viewModel.state.errorMessage {
                 Text(message)
             }
-        }
+        }.onAppear(perform: viewModel.syncUser)
     }
 }
 
@@ -72,12 +72,17 @@ struct UserRow: View {
                 placeholder: "personPoster"
             )
             .aspectRatio(1.0, contentMode: .fit)
-            .frame(width: 70)
+            .frame(width: 60)
             .cornerRadius(50)
 
             VStack(alignment: .leading, spacing: AppDimensions.small) {
-                Text(user.name).font(.headline).bold()
-                Text(user.username).font(.caption)
+                if !user.name.isEmpty {
+                    Text(user.name).font(.headline)
+                }
+
+                Text(user.username).font(
+                    user.name.isEmpty ? .headline : .caption
+                )
             }
         }
     }

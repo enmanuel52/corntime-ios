@@ -9,13 +9,19 @@ import NeedleFoundation
 
 class RootComponent: BootstrapComponent {
 
-    let networkComponent = NetworkComponent()
-
     nonisolated override init() {
         super.init()
     }
 
     // data sources
+    public var preferencesDS: PreferencesDS {
+        shared { PreferencesDSImpl() }
+    }
+
+    public var networkComponent: NetworkComponent {
+        shared { NetworkComponent(parent: self) }
+    }
+
     public var movieDS: MoviesDS {
         shared { networkComponent.movieDS }
     }
@@ -24,9 +30,6 @@ class RootComponent: BootstrapComponent {
     }
     public var authDS: AuthDS {
         shared { networkComponent.authDS }
-    }
-    public var preferencesDS: PreferencesDS {
-        shared { PreferencesDSImpl() }
     }
 
     // views
@@ -37,12 +40,12 @@ class RootComponent: BootstrapComponent {
     var actor: ActorComponent {
         ActorComponent(parent: self)
     }
-    
+
     var auth: AuthComponent {
         AuthComponent(parent: self)
     }
-    
+
     var settingsVM: SettingsVM {
-        SettingsVM(preferences: preferencesDS)
+        SettingsVM(preferences: preferencesDS, auth: authDS)
     }
 }

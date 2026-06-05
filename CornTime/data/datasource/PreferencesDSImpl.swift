@@ -9,6 +9,7 @@ import Combine
 import Foundation
 
 private let userPrefKey = "userPref"
+private let sessionIdfKey = "sessionIdfKey"
 
 class PreferencesDSImpl: PreferencesDS {
     private let _userPublisher = CurrentValueSubject<UserPref, Never>(
@@ -37,6 +38,23 @@ class PreferencesDSImpl: PreferencesDS {
     
     func clear() {
         Preferences.remove(userPrefKey)
+        Preferences.remove(sessionIdfKey)
+    }
+    
+    func getSessionId() -> String? {
+        try? Preferences.get(sessionIdfKey)
+    }
+    
+    func setSessionId(_ id: String) {
+        try! Preferences.set(sessionIdfKey, value: id)
+    }
+    
+    func setUser(_ user: User) {
+        let userPref = UserDefaults.standard.userPref
+        userPref.avatarPath = user.avatarPath
+        userPref.username = user.username
+        userPref.name = user.name
+        try! Preferences.set(userPrefKey, value: userPref)
     }
 
     // it triggers only on change

@@ -10,6 +10,7 @@
 		34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE512FCCC811007D2A8B /* NeedleFoundation */; };
 		34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */; };
 		34E3DF342FD277A1007D2A8B /* ConfidentialKit in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DF332FD277A1007D2A8B /* ConfidentialKit */; };
+		34E3DF432FD35607007D2A8B /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DF422FD35607007D2A8B /* Lottie */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +46,7 @@
 				34E3DF342FD277A1007D2A8B /* ConfidentialKit in Frameworks */,
 				34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */,
 				34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */,
+				34E3DF432FD35607007D2A8B /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,6 +93,7 @@
 				34E3DE512FCCC811007D2A8B /* NeedleFoundation */,
 				34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */,
 				34E3DF332FD277A1007D2A8B /* ConfidentialKit */,
+				34E3DF422FD35607007D2A8B /* Lottie */,
 			);
 			productName = CornTime;
 			productReference = 348545392FC9FCBE00725ED8 /* CornTime.app */;
@@ -123,6 +126,7 @@
 			packageReferences = (
 				34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */,
 				34E3DF322FD277A1007D2A8B /* XCRemoteSwiftPackageReference "swift-confidential" */,
+				34E3DF412FD35607007D2A8B /* XCRemoteSwiftPackageReference "lottie-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3485453A2FC9FCBE00725ED8 /* Products */;
@@ -399,6 +403,14 @@
 				minimumVersion = 0.5.2;
 			};
 		};
+		34E3DF412FD35607007D2A8B /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -416,6 +428,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 34E3DF322FD277A1007D2A8B /* XCRemoteSwiftPackageReference "swift-confidential" */;
 			productName = ConfidentialKit;
+		};
+		34E3DF422FD35607007D2A8B /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34E3DF412FD35607007D2A8B /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

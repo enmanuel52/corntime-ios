@@ -9,9 +9,11 @@ import Foundation
 
 class AuthDSImpl: AuthDS {
     let network: Network
+    let preferences: PreferencesDS
 
-    init(network: Network) {
+    init(network: Network, preferences: PreferencesDS) {
         self.network = network
+        self.preferences = preferences
     }
 
     func createRequestToken() async -> Result<String, NetworkError> {
@@ -58,6 +60,23 @@ class AuthDSImpl: AuthDS {
             } else {
                 throw NetworkError.unauthorized
             }
+        }
+    }
+
+    func syncUser() async -> Result<Void, NetworkError> {
+        guard let sessionId = preferences.getSessionId() else {
+            return .failure(.unauthorized)
+        }
+
+        return await runCatching {
+            let dto: UserDto = try await network.get(
+                "account/\(ObfuscatedLiterals.$ACCOUNT_ID)",
+                query: ["session_id": sessionId],
+            )
+
+            preferences.setUser(dto.toModel())
+
+            return
         }
     }
 }

@@ -19,7 +19,10 @@ class AuthComponent: Component<AuthDependency> {
     }
 
     var createSessionIdChainHandler: CreateSessionIdChainHandler {
-        CreateSessionIdChainHandler(dataSource: dependency.authDS)
+        CreateSessionIdChainHandler(
+            dataSource: dependency.authDS,
+            preferences: dependency.preferencesDS,
+        )
     }
 
     var createSessionChainHandler: CreateSessionChainHandler {
@@ -28,18 +31,18 @@ class AuthComponent: Component<AuthDependency> {
             dataSource: dependency.authDS,
         )
     }
-    
-    var createRequestTokenChainHandler: CreateRequestTokenChainHandler{
+
+    var createRequestTokenChainHandler: CreateRequestTokenChainHandler {
         CreateRequestTokenChainHandler(
             createSession: createSessionChainHandler,
             dataSource: dependency.authDS
         )
     }
-    
-    var loginChainHandler: LoginChainHandler{
+
+    var loginChainHandler: LoginChainHandler {
         LoginChainHandler(createRequestToken: createRequestTokenChainHandler)
     }
-    
+
     var loginVM: LoginVM {
         LoginVM(loginChainHandler: loginChainHandler)
     }

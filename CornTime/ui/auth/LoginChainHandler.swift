@@ -77,9 +77,11 @@ class CreateSessionIdChainHandler: ChainHandler {
     typealias Next = CreateSessionIdChainHandler
     
     let dataSource: AuthDS
+    let preferences: PreferencesDS
     
-    init(dataSource: AuthDS) {
+    init(dataSource: AuthDS, preferences: PreferencesDS) {
         self.dataSource = dataSource
+        self.preferences = preferences
     }
 
     var next: Next? { nil }
@@ -87,8 +89,8 @@ class CreateSessionIdChainHandler: ChainHandler {
     func handle(_ request: LoginState) async throws {
         let result = await dataSource.createSessionId(with: request.token)
         switch result {
-        case .success(let sessionId):
-            print("save this somewhere")
+        case .success(let id):
+            preferences.setSessionId(id)
         case .failure(let error):
             throw error
         }

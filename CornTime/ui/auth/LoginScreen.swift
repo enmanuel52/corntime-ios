@@ -10,6 +10,7 @@ import SwiftUI
 struct LoginScreen: View {
     @State var viewModel: LoginVM
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
 
     var showAlert: Binding<Bool> {
         Binding(
@@ -27,6 +28,10 @@ struct LoginScreen: View {
         ScrollView(showsIndicators: false) {
             VStack {
                 VStack(spacing: AppDimensions.large) {
+                    Lottie()
+                        .scaledToFit()
+                        .frame(maxHeight: 80)
+
                     Text("Log In").font(.title2).bold()
 
                     Text(
@@ -84,6 +89,12 @@ struct LoginScreen: View {
                 Text(message)
             }
         }
+        .onChange(
+            of: viewModel.state.succeed,
+            { _, succeed in
+                if succeed { dismiss() }
+            }
+        )
     }
 }
 
@@ -238,12 +249,12 @@ extension View {
             .background(.textFieldBackground)
             .clipShape(RoundedRectangle(cornerRadius: textFieldCornerRadius))
     }
-    
-    func textParragraph() -> some View{
+
+    func textParragraph() -> some View {
         font(.subheadline)
-        .foregroundColor(.secondary)
-        .lineLimit(3)
-        .multilineTextAlignment(.center)
+            .foregroundColor(.secondary)
+            .lineLimit(3)
+            .multilineTextAlignment(.center)
     }
 
     func formGroup() -> some View {
@@ -252,8 +263,8 @@ extension View {
             .clipShape(RoundedRectangle(cornerRadius: 24))
             .padding()
     }
-    
-    func formBackground() -> some View{
+
+    func formBackground() -> some View {
         frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(.formBackground)
     }

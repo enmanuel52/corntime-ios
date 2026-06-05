@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct User {
+public struct User {
     let username: String
     let name: String
     let avatarPath: String?

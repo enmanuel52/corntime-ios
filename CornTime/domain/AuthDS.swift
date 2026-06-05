@@ -25,4 +25,6 @@ public protocol AuthDS {
     func createSessionId(with token: String) async -> Result<
         String, NetworkError
     >
+    
+    func syncUser() async -> Result<Void, NetworkError>
 }

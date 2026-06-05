@@ -14,5 +14,11 @@ protocol PreferencesDS {
     
     func setTheme(_ theme: Theme)
     
+    func setSessionId(_ id: String)
+    
+    func getSessionId() -> String?
+    
+    func setUser(_ user: User)
+    
     func clear()
 }

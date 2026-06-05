@@ -5,9 +5,17 @@
 //  Created by Enmanuel on 5/31/26.
 //
 
-import Foundation
+import NeedleFoundation
 
-class NetworkComponent {
+protocol NetworkDependency: Dependency {
+    var preferencesDS: PreferencesDS { get }
+}
+
+class NetworkComponent : Component<NetworkDependency> {
+    
+    nonisolated override init(parent: any Scope) {
+        super.init(parent: parent)
+    }
 
     fileprivate var network: Network {
         Network.getDefault()
@@ -22,6 +30,6 @@ class NetworkComponent {
     }
     
     public var authDS: AuthDS {
-        AuthDSImpl(network: network)
+        AuthDSImpl(network: network, preferences: dependency.preferencesDS)
     }
 }

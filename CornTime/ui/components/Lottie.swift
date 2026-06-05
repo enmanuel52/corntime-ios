@@ -5,4 +5,20 @@
 //  Created by Enmanuel on 6/5/26.
 //
 
-import Foundation
+import Lottie
+import SwiftUI
+
+struct Lottie: View {
+    var body: some View {
+        LottieView {
+            try await .dotLottieFile(.named("Entertainment"))
+        }
+        .playbackMode(.playing(.toProgress(0.5, loopMode: .playOnce)))
+    }
+}
+
+#Preview {
+    Lottie()
+        .scaledToFit()
+        .frame(maxHeight: 90)
+}
