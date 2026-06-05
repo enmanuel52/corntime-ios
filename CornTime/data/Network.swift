@@ -117,7 +117,7 @@ class Network {
             baseUrl: BASE_URL,
             headers: ["Content-Type": "application/json"],
             query: [
-                "language": "en", "api_key": API_KEY,
+                "language": "en", "api_key": ObfuscatedLiterals.$API_KEY,
             ]
         )
     }

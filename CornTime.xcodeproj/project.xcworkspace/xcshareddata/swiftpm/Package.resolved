@@ -1,5 +1,5 @@
 {
-  "originHash" : "f448e2e3264f766d49b9cc90d02066f141bf64f25bf0c792c6866fdd4b932d93",
+  "originHash" : "20bdcab304115672bc439678297a7704e3e2cbd43c049dee9fa0cee84f71a3bc",
   "pins" : [
     {
       "identity" : "needle",
@@ -8,6 +8,24 @@
       "state" : {
         "branch" : "master",
         "revision" : "c6a3b2c5f4bb60da4ab9ee97fea38cdf45cd4bcc"
+      }
+    },
+    {
+      "identity" : "swift-confidential",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/securevale/swift-confidential.git",
+      "state" : {
+        "revision" : "791e9d042db3ed4070c6a1ccfc44885990874751",
+        "version" : "0.5.2"
+      }
+    },
+    {
+      "identity" : "swift-syntax",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-syntax.git",
+      "state" : {
+        "revision" : "9de99a78f099e59caf2b2beec65a4c45d54b2081",
+        "version" : "603.0.1"
       }
     }
   ],

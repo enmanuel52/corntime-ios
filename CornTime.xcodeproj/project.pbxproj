@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE512FCCC811007D2A8B /* NeedleFoundation */; };
 		34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */; };
+		34E3DF342FD277A1007D2A8B /* ConfidentialKit in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DF332FD277A1007D2A8B /* ConfidentialKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +42,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				34E3DF342FD277A1007D2A8B /* ConfidentialKit in Frameworks */,
 				34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */,
 				34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */,
 			);
@@ -88,6 +90,7 @@
 			packageProductDependencies = (
 				34E3DE512FCCC811007D2A8B /* NeedleFoundation */,
 				34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */,
+				34E3DF332FD277A1007D2A8B /* ConfidentialKit */,
 			);
 			productName = CornTime;
 			productReference = 348545392FC9FCBE00725ED8 /* CornTime.app */;
@@ -119,6 +122,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */,
+				34E3DF322FD277A1007D2A8B /* XCRemoteSwiftPackageReference "swift-confidential" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3485453A2FC9FCBE00725ED8 /* Products */;
@@ -387,6 +391,14 @@
 				kind = branch;
 			};
 		};
+		34E3DF322FD277A1007D2A8B /* XCRemoteSwiftPackageReference "swift-confidential" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/securevale/swift-confidential.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.5.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -399,6 +411,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */;
 			productName = NeedleFoundationTest;
+		};
+		34E3DF332FD277A1007D2A8B /* ConfidentialKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34E3DF322FD277A1007D2A8B /* XCRemoteSwiftPackageReference "swift-confidential" */;
+			productName = ConfidentialKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

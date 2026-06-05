@@ -9,6 +9,7 @@ import SwiftUI
 
 struct LoginScreen: View {
     @State var viewModel: LoginVM
+    @Environment(\.openURL) private var openURL
 
     var showAlert: Binding<Bool> {
         Binding(
@@ -23,27 +24,58 @@ struct LoginScreen: View {
         if viewModel.state.loading {
             ProgressView("loading movies")
         }
-        Form {
-            Text("Log In").font(.largeTitle)
+        ScrollView(showsIndicators: false) {
+            VStack {
+                VStack(spacing: AppDimensions.large) {
+                    Text("Log In").font(.title2).bold()
 
-            BasicField(
-                text: $viewModel.state.username,
-                label: "Username",
-                error: viewModel.state.usernameError,
-            )
+                    Text(
+                        "To log in into your account in the application, enter your username and password"
+                    ).textParragraph()
 
-            PassworField(
-                text: $viewModel.state.password,
-                label: "Password",
-                error: viewModel.state.passwordError,
-            )
+                    BasicField(
+                        text: $viewModel.state.username,
+                        label: "Username",
+                        leadingImage: "envelope",
+                        error: viewModel.state.usernameError,
+                    )
 
-            Button("Log In") {
-                Task { await viewModel.login() }
-            }
-            .disabled(!viewModel.state.isInputValid)
+                    PassworField(
+                        text: $viewModel.state.password,
+                        label: "Password",
+                        leadingImage: "lock.rectangle",
+                        error: viewModel.state.passwordError,
+                    )
 
-        }.alert("Error", isPresented: showAlert) {
+                    FilledButton(label: "Log In") {
+                        Task { await viewModel.login() }
+                    }
+                    .disabled(!viewModel.state.isInputValid)
+
+                    CreateAcountSectionLabel()
+
+                    FilledButton(label: "Create an account") {
+                        openURL(
+                            URL(string: "https://www.themoviedb.org/signup")!
+                        )
+                    }.tint(.textFieldBackground)
+                        .foregroundColor(.blue)
+
+                    FilledButton(
+                        label: "Sign in with Apple",
+                        leadingImage: "apple.logo"
+                    ) {
+                        // something here
+                    }
+                    .tint(.textFieldBackground)
+                    .foregroundColor(.primary)
+                }
+            }.formGroup()
+
+            FooterText()
+        }
+        .formBackground()
+        .alert("Error", isPresented: showAlert) {
             Button("Accept", role: .close) {
                 viewModel.dismissDialog()
             }
@@ -55,29 +87,91 @@ struct LoginScreen: View {
     }
 }
 
+struct FooterText: View {
+    var body: some View {
+        Text(
+            """
+            By clicking \"Continue\" I have read and agree
+            with the [Terms and Privacy Policy](https://github.com)
+            """,
+        )
+        .textParragraph()
+    }
+}
+
+struct CreateAcountSectionLabel: View {
+    var body: some View {
+        HStack(spacing: AppDimensions.medium) {
+            Color.secondary
+                .frame(maxHeight: 1)
+
+            Text("Don't have an account yet?")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .lineLimit(1)
+                .layoutPriority(1)
+
+            Color.secondary
+                .frame(maxHeight: 1)
+        }
+    }
+}
+
+struct FilledButton: View {
+    let label: String
+    var leadingImage: String? = nil
+    let onClick: () -> Void
+
+    var body: some View {
+        Button(
+            action: onClick,
+            label: {
+                HStack(spacing: AppDimensions.medium) {
+                    if let image = leadingImage {
+                        LeadingIcon(image: image)
+                    }
+                    Text(label)
+                        .font(.body)
+                }
+                .padding(AppDimensions.buttonPadding)
+                .frame(maxWidth: .infinity)
+            }
+        )
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+    }
+}
+
 struct PassworField: View {
     let text: Binding<String>
     let label: String
+    let leadingImage: String?
     var error: String?
     @State private var showError = true
 
     var body: some View {
         VStack(alignment: .leading) {
-            SecureField(label, text: text)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .animation(nil, value: showError)
+            HStack {
+                if let image = leadingImage {
+                    LeadingIcon(image: image)
+                }
+                SecureField(label, text: text)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            }
+            .textFieldStyle(leadingImage: leadingImage != nil)
+            .animation(nil, value: showError)
 
-            Group {
-                if showError {
-                    Text(error ?? "").foregroundColor(.red)
-                        .transition(.scale)
-                        .animation(.default, value: error)
-                }
-            }.onChange(of: error) { _, newValue in
-                withAnimation {
-                    showError = newValue != nil
-                }
+            if showError {
+                Text(error ?? "").foregroundColor(.red)
+                    .transition(.scale)
+                    .animation(.default, value: error)
+            }
+
+        }
+        .onChange(of: error) { _, newValue in
+            withAnimation {
+                showError = newValue != nil
             }
         }
     }
@@ -86,27 +180,106 @@ struct PassworField: View {
 struct BasicField: View {
     let text: Binding<String>
     let label: String
+    let leadingImage: String?
     var error: String?
     @State private var showError = true
 
     var body: some View {
         VStack(alignment: .leading) {
-            TextField(label, text: text)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .animation(nil, value: showError)
+            HStack {
+                if let image = leadingImage {
+                    LeadingIcon(image: image)
+                }
+                TextField(label, text: text)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            }
+            .textFieldStyle(leadingImage: leadingImage != nil)
+            .animation(nil, value: showError)
 
-            Group {
-                if showError {
-                    Text(error ?? "").foregroundColor(.red)
-                        .transition(.scale)
-                        .animation(.default, value: error)
-                }
-            }.onChange(of: error) { _, newValue in
-                withAnimation {
-                    showError = newValue != nil
-                }
+            if showError {
+                Text(error ?? "").foregroundColor(.red)
+                    .transition(.scale)
+                    .animation(.default, value: error)
+            }
+
+        }
+        .onChange(of: error) { _, newValue in
+            withAnimation {
+                showError = newValue != nil
             }
         }
+    }
+}
+
+struct LeadingIcon: View {
+    let image: String
+    var body: some View {
+        Image(systemName: image).resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(height: 18)
+            .foregroundColor(.secondary)
+    }
+}
+
+let textFieldCornerRadius = 12.0
+
+extension View {
+    /**
+     @param [leadingImage] for the padding
+     */
+    func textFieldStyle(leadingImage: Bool) -> some View {
+        padding(.vertical, AppDimensions.textField)
+            .padding(
+                .horizontal,
+                leadingImage
+                    ? AppDimensions.textField : AppDimensions.textFieldHPadding
+            )
+            .background(.textFieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: textFieldCornerRadius))
+    }
+    
+    func textParragraph() -> some View{
+        font(.subheadline)
+        .foregroundColor(.secondary)
+        .lineLimit(3)
+        .multilineTextAlignment(.center)
+    }
+
+    func formGroup() -> some View {
+        padding()
+            .background(.formGroupBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 24))
+            .padding()
+    }
+    
+    func formBackground() -> some View{
+        frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(.formBackground)
+    }
+}
+
+#Preview {
+    @Previewable @State var text = "hi there"
+
+    Form {
+        BasicField(
+            text: $text,
+            label: "this is a label",
+            leadingImage: nil,
+            error: nil
+        ).frame(maxWidth: .infinity)
+            .padding(12)
+        BasicField(
+            text: $text,
+            label: "this is a label",
+            leadingImage: "envelope.fill",
+            error: "hi there"
+        ).frame(maxWidth: .infinity)
+            .padding(12)
+
+        FilledButton(label: "Log In") {}
+
+        CreateAcountSectionLabel()
     }
 }

@@ -12,4 +12,7 @@ public struct AppDimensions {
     static let medium: CGFloat = 8
     static let large: CGFloat = 16
     static let xLarge: CGFloat = 24
+    static let textField: CGFloat = 12
+    static let textFieldHPadding: CGFloat = 24
+    static let buttonPadding: CGFloat = 4
 }
