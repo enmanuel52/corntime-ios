@@ -18,10 +18,12 @@ struct ContentView: View {
     @State var theme = Theme.system
     @State var user: User? = nil
 
+    @State var selectedTab = AppTab.movies
+
     var body: some View {
 
-        TabView {
-            Tab("Movies", systemImage: "movieclapper") {
+        TabView(selection: $selectedTab) {
+            Tab("Movies", systemImage: "movieclapper", value: .movies) {
                 NavigationStack(path: $navigation) {
                     MoviesScreen(viewModel: root.movies.moviesVM) { movieId in
                         navigation.append(.movieDetails(movieId))
@@ -35,7 +37,11 @@ struct ContentView: View {
             }
 
             if user != nil {
-                Tab("Watchlist", systemImage: "bookmark.fill") {
+                Tab(
+                    "Watchlist",
+                    systemImage: "bookmark",
+                    value: .watchlist
+                ) {
                     NavigationStack(path: $navigation) {
                         WatchlistScreen(viewModel: root.watchlistVM) {
                             movieId in
@@ -48,20 +54,27 @@ struct ContentView: View {
                 }
             }
 
-            Tab("Settings", systemImage: "gear") {
+            Tab("Settings", systemImage: "gear", value: .settings) {
                 NavigationStack(path: $navigation) {
-                    SettingsScreen(viewModel: root.settingsVM) {
+                    SettingsScreen(
+                        viewModel: root.settingsVM,
+                        onLoggedOut: { selectedTab = .movies }
+                    ) {
                         navigation.append(.login)
                     }
-                    .navigationDestination(root: root) {
+                    .navigationDestination(
+                        root: root,
+                        onResetNavigation: { selectedTab = .movies }
+                    ) {
                         navigation.append($0)
                     }
                 }
             }
 
-            Tab(role: .search) {
+            Tab(value: .search, role: .search, ) {
                 NavigationStack(path: $navigation) {
-                    SearchScreen(viewModel: root.searchVM, query: query) { movieId in
+                    SearchScreen(viewModel: root.searchVM, query: query) {
+                        movieId in
                         navigation.append(.movieDetails(movieId))
                     }
                     .navigationDestination(root: root) {
@@ -81,7 +94,7 @@ struct ContentView: View {
             .removeDuplicates()
             .assign(to: \.theme, on: self)
             .store(in: &cancellables)
-        
+
         root.preferencesDS.userPublisher
             .map { $0.user }
             .removeDuplicates()
@@ -90,9 +103,14 @@ struct ContentView: View {
     }
 }
 
+enum AppTab {
+    case movies, watchlist, settings, search
+}
+
 extension View {
     func navigationDestination(
         root: RootComponent,
+        onResetNavigation: @escaping () -> Void = {},
         onNavigate: @escaping (Route) -> Void
     ) -> some View {
         navigationDestination(for: Route.self) { route in
@@ -112,7 +130,10 @@ extension View {
                     onNavigate(.movieDetails(movieId))
                 }
             case .login:
-                LoginScreen(viewModel: root.auth.loginVM)
+                LoginScreen(
+                    viewModel: root.auth.loginVM,
+                    onLoggedIn: onResetNavigation
+                )
             }
         }
     }

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SettingsScreen: View {
     @State var viewModel: SettingsVM
+    let onLoggedOut: () -> Void
     let navToLogin: () -> Void
 
     var theme: Binding<Theme> {
@@ -42,6 +43,7 @@ struct SettingsScreen: View {
                 Section {
                     Button {
                         viewModel.logout()
+                        onLoggedOut()
                     } label: {
                         Text("Log out").foregroundColor(.red)
                     }

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct LoginScreen: View {
     @State var viewModel: LoginVM
+    let onLoggedIn: () -> Void
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
 
@@ -92,7 +93,10 @@ struct LoginScreen: View {
         .onChange(
             of: viewModel.state.succeed,
             { _, succeed in
-                if succeed { dismiss() }
+                if succeed {
+                    onLoggedIn()
+                    dismiss()
+                }
             }
         )
     }
