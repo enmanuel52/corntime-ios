@@ -43,12 +43,18 @@ struct ContentView: View {
                     value: .watchlist
                 ) {
                     NavigationStack(path: $navigation) {
-                        WatchlistScreen(viewModel: root.watchlistVM) {
-                            movieId in
-                            navigation.append(.movieDetails(movieId))
-                        }
-                        .navigationDestination(root: root) {
-                            navigation.append($0)
+                        if selectedTab == .watchlist {
+                            
+                            WatchlistScreen(viewModel: root.watchlistVM) {
+                                movieId in
+                                navigation.append(.movieDetails(movieId))
+                            }
+                            .navigationDestination(root: root) {
+                                navigation.append($0)
+                            }
+                            .onAppear{
+                                print("watchlist appeared")
+                            }
                         }
                     }
                 }

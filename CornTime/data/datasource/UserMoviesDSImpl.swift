@@ -7,7 +7,7 @@
 
 import Foundation
 
-class WatchlistDSImpl: WatchlistDS {
+class UserMoviesDSImpl: UserMoviesDS {
     let network: Network
     let sessionId: String
 
@@ -16,7 +16,7 @@ class WatchlistDSImpl: WatchlistDS {
         self.sessionId = sessionId
     }
 
-    func add(movieId: Int) async -> Result<Void, NetworkError> {
+    func addToWatchlist(movieId: Int) async -> Result<Void, NetworkError> {
 
         return await runCatching {
             let _: SuccessDto = try await network.post(
@@ -29,7 +29,7 @@ class WatchlistDSImpl: WatchlistDS {
         }
     }
 
-    func delete(movieId: Int) async -> Result<Void, NetworkError> {
+    func deleteFromWatchlist(movieId: Int) async -> Result<Void, NetworkError> {
 
         return await runCatching {
             let _: SuccessDto = try await network.post(
@@ -42,7 +42,7 @@ class WatchlistDSImpl: WatchlistDS {
         }
     }
 
-    func getPageBy(page: Int) async -> Result<
+    func getWatchlistPageBy(page: Int) async -> Result<
         Page<Movie>, NetworkError
     > {
 
@@ -53,6 +53,19 @@ class WatchlistDSImpl: WatchlistDS {
             )
 
             return dto.toModel
+        }
+    }
+
+    func getMovieUserState(movieId: Int) async -> Result<
+        MovieUserState, NetworkError
+    > {
+        return await runCatching {
+            let dto: MovieUserStateDto = try await network.get(
+                "movie/\(movieId)/account_states",
+                query: ["session_id": sessionId],
+            )
+            
+            return dto.toModel()
         }
     }
 }

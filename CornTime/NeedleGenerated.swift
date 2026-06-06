@@ -36,6 +36,9 @@ private class MoviesDependency4b24739a13b3ceeb0a92Provider: MoviesDependency {
     var movieDS: MoviesDS {
         return rootComponent.movieDS
     }
+    var userMoviesDS: UserMoviesDS {
+        return rootComponent.userMoviesDS
+    }
     private let rootComponent: RootComponent
     init(rootComponent: RootComponent) {
         self.rootComponent = rootComponent
@@ -82,6 +85,7 @@ extension AuthComponent: NeedleFoundation.Registration {
 extension MoviesComponent: NeedleFoundation.Registration {
     public func registerItems() {
         keyPathToName[\MoviesDependency.movieDS] = "movieDS-MoviesDS"
+        keyPathToName[\MoviesDependency.userMoviesDS] = "userMoviesDS-UserMoviesDS"
     }
 }
 extension ActorComponent: NeedleFoundation.Registration {
@@ -97,7 +101,7 @@ extension RootComponent: NeedleFoundation.Registration {
         localTable["movieDS-MoviesDS"] = { [unowned self] in self.movieDS as Any }
         localTable["actorDS-ActorDS"] = { [unowned self] in self.actorDS as Any }
         localTable["authDS-AuthDS"] = { [unowned self] in self.authDS as Any }
-        localTable["watchlistDS-WatchlistDS"] = { [unowned self] in self.watchlistDS as Any }
+        localTable["userMoviesDS-UserMoviesDS"] = { [unowned self] in self.userMoviesDS as Any }
     }
 }
 extension NetworkComponent: NeedleFoundation.Registration {

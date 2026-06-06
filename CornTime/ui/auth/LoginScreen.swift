@@ -81,6 +81,7 @@ struct LoginScreen: View {
             FooterText()
         }
         .formBackground()
+        .scrollBounceBehavior(.basedOnSize)
         .alert("Error", isPresented: showAlert) {
             Button("Accept", role: .close) {
                 viewModel.dismissDialog()

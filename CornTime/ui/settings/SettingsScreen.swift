@@ -51,8 +51,9 @@ struct SettingsScreen: View {
                     Text("Danger").foregroundColor(.red.opacity(0.5))
                 }
             }
-        }
+        }        
         .navigationTitle("Settings")
+        .scrollBounceBehavior(.basedOnSize)
         .alert("Error", isPresented: $viewModel.state.showAlert) {
             Button("Accept", role: .close) {
                 viewModel.dismissDialog()

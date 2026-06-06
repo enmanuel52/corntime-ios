@@ -31,8 +31,8 @@ class RootComponent: BootstrapComponent {
     public var authDS: AuthDS {
         shared { networkComponent.authDS }
     }
-    public var watchlistDS: WatchlistDS {
-        shared { networkComponent.watchlistDS }
+    public var userMoviesDS: UserMoviesDS {
+        networkComponent.userMoviesDS
     }
 
     // views
@@ -57,6 +57,6 @@ class RootComponent: BootstrapComponent {
     }
 
     var watchlistVM: WatchlistVM {
-        WatchlistVM(dataSource: watchlistDS)
+        WatchlistVM(dataSource: userMoviesDS)
     }
 }

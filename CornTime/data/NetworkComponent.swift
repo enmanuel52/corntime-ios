@@ -33,10 +33,10 @@ class NetworkComponent: Component<NetworkDependency> {
         AuthDSImpl(network: network, preferences: dependency.preferencesDS)
     }
 
-    public var watchlistDS: WatchlistDS {
+    public var userMoviesDS: UserMoviesDS {
         let sessionId = dependency.preferencesDS.getSessionId() ?? ""
         
-        return WatchlistDSImpl(
+        return UserMoviesDSImpl(
             network: network,
             sessionId: sessionId,
         )

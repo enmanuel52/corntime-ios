@@ -10,6 +10,7 @@ import NeedleFoundation
 
 protocol MoviesDependency: Dependency {
     var movieDS: MoviesDS { get }
+    var userMoviesDS: UserMoviesDS { get }
 }
 
 class MoviesComponent: Component<MoviesDependency> {
@@ -34,10 +35,15 @@ class MoviesComponent: Component<MoviesDependency> {
     }
 
     var getDetailsChainHandler: GetAllMovieDetailsChainHandler {
-        GetAllMovieDetailsChainHandler(getDetailsHandler: getMovieDetailsChainHandler)
+        GetAllMovieDetailsChainHandler(
+            getDetailsHandler: getMovieDetailsChainHandler
+        )
     }
 
     var movieDetailsVM: MovieDetailsVM {
-        MovieDetailsVM(getDetailsChainHandler: getDetailsChainHandler)
+        MovieDetailsVM(
+            getDetailsChainHandler: getDetailsChainHandler,
+            userMoviesDS: dependency.userMoviesDS
+        )
     }
 }

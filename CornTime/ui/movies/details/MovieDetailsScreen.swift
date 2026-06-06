@@ -23,6 +23,9 @@ struct MovieDetailsScreen: View {
     var loading: Bool {
         viewModel.state?.loading == true
     }
+    var watchlist: Bool? {
+        viewModel.state?.watchlist
+    }
 
     var body: some View {
         VStack {
@@ -64,6 +67,21 @@ struct MovieDetailsScreen: View {
             }
         }
         .navigationBarTitle("Details", displayMode: .inline)
+        .toolbar {
+            if let saved = watchlist {
+                Button {
+                    Task {
+                        if saved {
+                            await viewModel.removeWatchlist()
+                        } else {
+                            await viewModel.addToWatchlist()
+                        }
+                    }
+                } label: {
+                    Image(systemName: saved ? "bookmark.fill" : "bookmark")
+                }
+            }
+        }
         .onAppear {
             Task {
                 await viewModel.fetchDetails(for: movieId)

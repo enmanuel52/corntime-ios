@@ -23,7 +23,7 @@ struct WatchlistScreen: View {
             if isLoading {
                 ProgressView()
             } else if movies.isEmpty {
-                VStack{
+                VStack {
                     Text("No movies to show")
                 }
             }
@@ -44,11 +44,12 @@ struct WatchlistScreen: View {
                         }
                     }
                 }
+                .scrollBounceBehavior(.basedOnSize)
                 .listStyle(.plain)
             }
         }
         .navigationTitle("Watchlist")
-        .onAppear{
+        .onAppear {
             viewModel.onAppearMovie(nil)
         }
     }
