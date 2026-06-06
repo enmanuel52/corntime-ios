@@ -65,11 +65,24 @@ class MovieDSImpl: MoviesDS {
             return movie.toModel()
         }
     }
-    
+
     func getCredits(id: Int) async -> Result<MovieCredits, NetworkError> {
         await runCatching{
             let credits: MovieCreditsDto = try await network.get("movie/\(id)/credits")
             return credits.toModel()
+        }
+    }
+
+    func getPageBy(query: String, page: Int) async -> Result<
+        Page<Movie>, NetworkError
+    > {
+        await runCatching {
+            let dto: PageDto<MovieDto> = try await network.get(
+                "search/movie",
+                query: ["query": query, "page": String(page)]
+            )
+            
+            return dto.toModel
         }
     }
 }
@@ -79,6 +92,7 @@ extension PageDto<MovieDto> {
         Page(
             data: data.map { $0.toModel() },
             totalPages: totalPages,
+            page: page,
         )
     }
 }

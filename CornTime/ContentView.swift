@@ -11,6 +11,7 @@ import SwiftUI
 struct ContentView: View {
     let root: RootComponent
 
+    @State var query = ""
     @State var cancellables: Set<AnyCancellable> = []
 
     @State var navigation = [Route]()
@@ -24,11 +25,13 @@ struct ContentView: View {
                     MoviesScreen(viewModel: root.movies.moviesVM) { movieId in
                         navigation.append(.movieDetails(movieId))
                     }
-                    .toolbar(navigation.isEmpty ? .visible : .hidden, for: .tabBar)
+                    .toolbar(
+                        navigation.isEmpty ? .visible : .hidden,
+                        for: .tabBar
+                    )
                     .navigationDestination(root: root) { navigation.append($0) }
                 }
             }
-            
             Tab("Settings", systemImage: "gear") {
                 NavigationStack(path: $navigation) {
                     SettingsScreen(viewModel: root.settingsVM) {
@@ -38,6 +41,18 @@ struct ContentView: View {
                         navigation.append($0)
                     }
                 }
+            }
+
+            Tab(role: .search) {
+                NavigationStack(path: $navigation) {
+                    SearchScreen(viewModel: root.searchVM, query: query) { movieId in
+                        navigation.append(.movieDetails(movieId))
+                    }
+                    .navigationDestination(root: root) {
+                        navigation.append($0)
+                    }
+                }
+                .searchable(text: $query)
             }
         }
         .onAppear(perform: observePreferences)

@@ -48,4 +48,8 @@ class RootComponent: BootstrapComponent {
     var settingsVM: SettingsVM {
         SettingsVM(preferences: preferencesDS, auth: authDS)
     }
+    
+    var searchVM: SearchVM{
+        SearchVM(dataSource: movieDS)
+    }
 }

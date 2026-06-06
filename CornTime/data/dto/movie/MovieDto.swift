@@ -16,7 +16,7 @@ struct MovieDto: Codable {
     let originalTitle: String
     let overview: String
     let popularity: Double
-    let posterPath: String
+    let posterPath: String?
     let releaseDate: String
     let title: String
     let video: Bool
@@ -45,7 +45,7 @@ struct MovieDto: Codable {
             originalTitle: originalTitle,
             overview: overview,
             popularity: popularity,
-            posterPath: posterPath,
+            posterPath: posterPath ?? "",
             releaseDate: releaseDate,
             title: title,
             video: video,
