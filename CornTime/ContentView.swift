@@ -15,7 +15,8 @@ struct ContentView: View {
     @State var cancellables: Set<AnyCancellable> = []
 
     @State var navigation = [Route]()
-    @State var userPref = UserPref.init()
+    @State var theme = Theme.system
+    @State var user: User? = nil
 
     var body: some View {
 
@@ -32,6 +33,21 @@ struct ContentView: View {
                     .navigationDestination(root: root) { navigation.append($0) }
                 }
             }
+
+            if user != nil {
+                Tab("Watchlist", systemImage: "bookmark.fill") {
+                    NavigationStack(path: $navigation) {
+                        WatchlistScreen(viewModel: root.watchlistVM) {
+                            movieId in
+                            navigation.append(.movieDetails(movieId))
+                        }
+                        .navigationDestination(root: root) {
+                            navigation.append($0)
+                        }
+                    }
+                }
+            }
+
             Tab("Settings", systemImage: "gear") {
                 NavigationStack(path: $navigation) {
                     SettingsScreen(viewModel: root.settingsVM) {
@@ -56,11 +72,20 @@ struct ContentView: View {
             }
         }
         .onAppear(perform: observePreferences)
-        .preferredColorScheme(userPref.theme.colorScheme)
+        .preferredColorScheme(theme.colorScheme)
     }
 
     fileprivate func observePreferences() {
-        root.preferencesDS.userPublisher.assign(to: \.userPref, on: self)
+        root.preferencesDS.userPublisher
+            .map { $0.theme }
+            .removeDuplicates()
+            .assign(to: \.theme, on: self)
+            .store(in: &cancellables)
+        
+        root.preferencesDS.userPublisher
+            .map { $0.user }
+            .removeDuplicates()
+            .assign(to: \.user, on: self)
             .store(in: &cancellables)
     }
 }

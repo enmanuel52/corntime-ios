@@ -8,6 +8,7 @@
 import Foundation
 
 public class UserPref {
+    
     var theme: Theme
     var user: User? = nil
 

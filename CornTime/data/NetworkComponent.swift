@@ -11,8 +11,8 @@ protocol NetworkDependency: Dependency {
     var preferencesDS: PreferencesDS { get }
 }
 
-class NetworkComponent : Component<NetworkDependency> {
-    
+class NetworkComponent: Component<NetworkDependency> {
+
     nonisolated override init(parent: any Scope) {
         super.init(parent: parent)
     }
@@ -28,8 +28,17 @@ class NetworkComponent : Component<NetworkDependency> {
     public var actorDS: ActorDS {
         ActorDSImpl(network: network)
     }
-    
+
     public var authDS: AuthDS {
         AuthDSImpl(network: network, preferences: dependency.preferencesDS)
+    }
+
+    public var watchlistDS: WatchlistDS {
+        let sessionId = dependency.preferencesDS.getSessionId() ?? ""
+        
+        return WatchlistDSImpl(
+            network: network,
+            sessionId: sessionId,
+        )
     }
 }

@@ -88,7 +88,7 @@ class MovieDSImpl: MoviesDS {
 }
 
 extension PageDto<MovieDto> {
-    fileprivate var toModel: Page<Movie> {
+    var toModel: Page<Movie> {
         Page(
             data: data.map { $0.toModel() },
             totalPages: totalPages,

@@ -25,6 +25,11 @@ class SearchVM {
         onQuerySideEffect()
     }
 
+    deinit {
+        loadPageTask?.cancel()
+        cancellables.forEach { $0.cancel() }
+    }
+
     func onQuery(_ query: String) {
         querySubject.send(query)
     }
@@ -74,7 +79,7 @@ extension Page<Movie> {
         PageInfo(page: page, totalPages: totalPages)
     }
 
-    fileprivate func getResult() -> PageResult<Movie> {
+    func getResult() -> PageResult<Movie> {
         PageResult(info: getInfo(), results: data)
     }
 }
