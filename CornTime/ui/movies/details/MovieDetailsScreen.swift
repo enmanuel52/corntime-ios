@@ -115,7 +115,7 @@ private struct PersonRow: View {
     }
 
     var body: some View {
-        Section(label) {
+        Section {
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: AppDimensions.medium) {
                     ForEach(persons) { person in
@@ -131,10 +131,27 @@ private struct PersonRow: View {
                     }
                 }
             }
+        } header: {
+            SectionLabel(label: label)
         }
     }
 }
 
+struct SectionLabel: View {
+    let label: String
+
+    var body: some View {
+        Text(label)
+            .font(.headline)
+            .fontWeight(.semibold)
+            .foregroundStyle(.gray)
+            .padding()
+    }
+}
+
+#Preview("label") {
+    SectionLabel(label: "This is a label")
+}
 private struct ActorItem: View {
     let person: PersonUi
     let onClick: () -> Void
@@ -163,7 +180,7 @@ private struct Overview: View {
     @State var isOverviewExpanded = false
 
     var body: some View {
-        Section("Overview") {
+        Section {
             Button {
                 withAnimation { isOverviewExpanded.toggle() }
             } label: {
@@ -172,6 +189,8 @@ private struct Overview: View {
                     .lineLimit(isOverviewExpanded ? Int.max : 3)
             }
             .buttonStyle(.plain)
+        } header: {
+            SectionLabel(label: "Overview")
         }
     }
 }

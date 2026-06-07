@@ -24,7 +24,7 @@ struct LoginScreen: View {
 
     var body: some View {
         if viewModel.state.loading {
-            ProgressView("loading movies")
+            ProgressView("Loading movies")
         }
         ScrollView(showsIndicators: false) {
             VStack {
@@ -41,26 +41,26 @@ struct LoginScreen: View {
 
                     BasicField(
                         text: $viewModel.state.username,
-                        label: "Username",
+                        label: String(localized:"Username"),
                         leadingImage: "envelope",
                         error: viewModel.state.usernameError,
                     )
 
                     PassworField(
                         text: $viewModel.state.password,
-                        label: "Password",
+                        label: String(localized:"Password"),
                         leadingImage: "lock.rectangle",
                         error: viewModel.state.passwordError,
                     )
 
-                    FilledButton(label: "Log In") {
+                    FilledButton(label: String(localized:"Log In")) {
                         Task { await viewModel.login() }
                     }
                     .disabled(!viewModel.state.isInputValid)
 
                     CreateAcountSectionLabel()
 
-                    FilledButton(label: "Create an account") {
+                    FilledButton(label: String(localized:"Create an account")) {
                         openURL(
                             URL(string: "https://www.themoviedb.org/signup")!
                         )
@@ -68,7 +68,7 @@ struct LoginScreen: View {
                         .foregroundColor(.blue)
 
                     FilledButton(
-                        label: "Sign in with Apple",
+                        label: String(localized:"Sign in with Apple"),
                         leadingImage: "apple.logo"
                     ) {
                         // something here

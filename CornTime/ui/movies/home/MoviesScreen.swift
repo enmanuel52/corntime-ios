@@ -12,32 +12,35 @@ struct MoviesScreen: View {
     let navToMovieDetails: (Int) -> Void
 
     var body: some View {
-        ScrollView(.vertical, showsIndicators: false) {
+        List {
             if viewModel.state.loading {
                 ProgressView("Loading movies")
             }
 
             MovieRow(
-                label: "Now Playing",
+                label: String(localized:"Now Playing"),
                 movies: viewModel.state.nowPlaying,
                 onItem: navToMovieDetails,
             )
             MovieRow(
-                label: "Upcoming",
+                label: String(localized:"Upcoming"),
                 movies: viewModel.state.upcoming,
                 onItem: navToMovieDetails,
             )
             MovieRow(
-                label: "Popular",
+                label: String(localized:"Popular"),
                 movies: viewModel.state.popular,
                 onItem: navToMovieDetails,
             )
             MovieRow(
-                label: "Top rated",
+                label: String(localized:"Top rated"),
                 movies: viewModel.state.topRated,
                 onItem: navToMovieDetails,
             )
         }
+        .listStyle(.plain)
+        .listSectionSpacing(AppDimensions.medium)
+        .scrollIndicators(.hidden)
         .navigationTitle("Movies")
         .onAppear(perform: viewModel.onLoadData)
         .alert("Error", isPresented: $viewModel.state.showAlert) {
@@ -59,11 +62,9 @@ struct MovieRow: View {
     let movies: [Movie]
     let onItem: (Int) -> Void
 
-    @State var isExpanded: Bool = true
-
     var body: some View {
         if !movies.isEmpty {
-            Section(label, isExpanded: $isExpanded) {
+            Section {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: AppDimensions.medium) {
                         ForEach(movies, id: \.id) { movie in
@@ -81,7 +82,11 @@ struct MovieRow: View {
                         }
                     }
                 }
-            }.padding(.vertical, AppDimensions.medium)
+            } header: {
+                SectionLabel(label:label)
+            }
+            .listRowInsets(.init())
+            .listSectionSeparator(.hidden)
         }
     }
 }

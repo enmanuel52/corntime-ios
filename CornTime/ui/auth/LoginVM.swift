@@ -69,15 +69,15 @@ class LoginState {
     
     var usernameError: String? {
         if username.isEmpty {
-            return "Username is required"
+            return String(localized:"Username is required")
         }
         return nil
     }
     var passwordError: String? {
         if password.isEmpty {
-            return "Password is required"
+            return String(localized:"Password is required")
         } else if password.count < 8 {
-            return "Password must be at least 8 characters"
+            return String(localized:"Password must be at least 8 characters")
         }
         
         return nil

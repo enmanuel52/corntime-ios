@@ -11,11 +11,11 @@ extension NetworkError {
     var message: String {
         switch self {
         case .unauthorized:
-            return "Unauthorized"
+            return String(localized:"Unauthorized")
         case .parsingError:
-            return "Invalid data"
+            return String(localized:"Invalid data")
         case .unknown:
-            return "Unknown error"
+            return String(localized:"Unknown error")
         }
     }
 }
@@ -24,11 +24,11 @@ extension Theme {
     var message: String {
         switch self {
         case .light:
-            return "Light"
+            return String(localized: "Light")
         case .dark:
-            return "Dark"
+            return String(localized:"Dark")
         case .system:
-            return "System"
+            return String(localized:"System")
         }
     }
 }
