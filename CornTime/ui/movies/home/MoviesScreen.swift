@@ -79,6 +79,7 @@ struct MovieRow: View {
                                 },
                             )
                             .frame(width: 200)
+                            .hStackPlacing()
                         }
                     }
                 }
@@ -102,7 +103,7 @@ struct MainMovieRow: View {
     var body: some View {
         if !movies.isEmpty {
             Section {
-                ScrollView(.horizontal, showsIndicators: false) {
+                ScrollView(.horizontal) {
                     LazyHStack(spacing: 0) {
                         ForEach(movies, id: \.id) { movie in
                             MovieMainCard(movie: movie) {
@@ -113,10 +114,12 @@ struct MainMovieRow: View {
                                 count: verticalSizeClass == .regular ? 1 : 2,
                                 spacing: AppDimensions.medium
                             )
+                            .intagramStory()
                         }
                     }
                     .scrollTargetLayout()
                 }
+                .scrollIndicators(.visible)
                 .contentMargins(AppDimensions.medium, for: .scrollContent)
                 .scrollTargetBehavior(.viewAligned)
             } header: {
