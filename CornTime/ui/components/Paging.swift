@@ -49,7 +49,7 @@ public class Paging<T> {
     private let loadPage: (Int) async -> Response
     private let initialPage: Int
 
-    private(set) var items = [T]()
+    var items = [T]()
     private(set) var state = PageState.idle
     private var loadedPages = [Int]()
     let errorSubject = PassthroughSubject<NetworkError, Never>()

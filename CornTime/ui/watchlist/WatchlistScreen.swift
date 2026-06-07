@@ -43,12 +43,18 @@ struct WatchlistScreen: View {
                             viewModel.onAppearMovie(movie)
                         }
                     }
+                    .onDelete(perform: viewModel.onDelete)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .listStyle(.plain)
             }
         }
         .navigationTitle("Watchlist")
+        .toolbar {
+            if !movies.isEmpty {
+                EditButton()
+            }
+        }
         .onAppear {
             viewModel.onAppearMovie(nil)
         }

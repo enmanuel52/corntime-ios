@@ -7,6 +7,7 @@
 
 import Combine
 import Foundation
+import SwiftUI
 
 @Observable
 class WatchlistVM {
@@ -41,10 +42,10 @@ class WatchlistVM {
             return
         }
 
-        if initialized && movie == nil  {
+        if initialized && movie == nil {
             return
         }
-        
+
         if movie == nil {
             initialized = true
         }
@@ -53,6 +54,27 @@ class WatchlistVM {
         loadPageTask = Task {
             await paging.loadNext()
         }
+    }
+
+    func onDelete(of offsets: IndexSet) {
+        let movies = offsets.map { index in
+            paging.items[index]
+        }
+
+        Task {
+            await withTaskGroup { group in
+                for movive in movies {
+                    group.addTask {
+                        await self.dataSource.deleteFromWatchlist(
+                            movieId: movive.id
+                        )
+
+                    }
+                }
+            }
+        }
+
+        paging.items.remove(atOffsets: offsets)
     }
 
 }
