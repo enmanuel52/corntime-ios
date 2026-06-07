@@ -114,13 +114,12 @@ private struct PersonRow: View {
                             onClick: {
                                 onClick(person)
                             }
-                        ).frame(width: 160)
-                            .modifier(
-                                ContentPadding(item: person, list: persons)
-                            )
+                        )
+                        .frame(width: 160)
                     }
                 }
             }
+            .safeAreaPadding(AppDimensions.large)
         } header: {
             SectionLabel(label: label)
         }

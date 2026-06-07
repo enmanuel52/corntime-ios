@@ -32,7 +32,7 @@ struct MovieItemCard: View {
 }
 
 internal struct PosterImageModifier: ViewModifier {
-    let aspectRatio: CGFloat = 0.65
+    var aspectRatio: CGFloat = 0.65
 
     func body(content: Content) -> some View {
         content

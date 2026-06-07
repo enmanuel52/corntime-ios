@@ -15,25 +15,27 @@ struct MoviesScreen: View {
         List {
             if viewModel.state.loading {
                 ProgressView("Loading movies")
+                    .listSectionSeparator(.hidden)
             }
 
-            MovieRow(
-                label: String(localized:"Now Playing"),
+            MainMovieRow(
+                label: String(localized: "Now Playing"),
                 movies: viewModel.state.nowPlaying,
                 onItem: navToMovieDetails,
             )
+
             MovieRow(
-                label: String(localized:"Upcoming"),
+                label: String(localized: "Upcoming"),
                 movies: viewModel.state.upcoming,
                 onItem: navToMovieDetails,
             )
             MovieRow(
-                label: String(localized:"Popular"),
+                label: String(localized: "Popular"),
                 movies: viewModel.state.popular,
                 onItem: navToMovieDetails,
             )
             MovieRow(
-                label: String(localized:"Top rated"),
+                label: String(localized: "Top rated"),
                 movies: viewModel.state.topRated,
                 onItem: navToMovieDetails,
             )
@@ -77,13 +79,12 @@ struct MovieRow: View {
                                 },
                             )
                             .frame(width: 200)
-                            // content padding
-                            .modifier(ContentPadding(item: movie, list: movies))
                         }
                     }
                 }
+                .contentMargins(.horizontal, AppDimensions.large)
             } header: {
-                SectionLabel(label:label)
+                SectionLabel(label: label)
             }
             .listRowInsets(.init())
             .listSectionSeparator(.hidden)
@@ -91,19 +92,38 @@ struct MovieRow: View {
     }
 }
 
-internal struct ContentPadding<Item: Hashable>: ViewModifier {
-    let item: Item
-    let list: [Item]
+struct MainMovieRow: View {
+    let label: String
+    let movies: [Movie]
+    let onItem: (Int) -> Void
 
-    func body(content: Content) -> some View {
-        content
-            .padding(
-                .leading,
-                item == list.first ? AppDimensions.large : 0
-            )
-            .padding(
-                .trailing,
-                item == list.last ? AppDimensions.large : 0
-            )
+    @Environment(\.verticalSizeClass) var verticalSizeClass
+
+    var body: some View {
+        if !movies.isEmpty {
+            Section {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(spacing: 0) {
+                        ForEach(movies, id: \.id) { movie in
+                            MovieMainCard(movie: movie) {
+                                onItem(movie.id)
+                            }
+                            .containerRelativeFrame(
+                                .horizontal,
+                                count: verticalSizeClass == .regular ? 1 : 2,
+                                spacing: AppDimensions.medium
+                            )
+                        }
+                    }
+                    .scrollTargetLayout()
+                }
+                .contentMargins(AppDimensions.medium, for: .scrollContent)
+                .scrollTargetBehavior(.viewAligned)
+            } header: {
+                SectionLabel(label: label)
+            }
+            .listRowInsets(.init())
+            .listSectionSeparator(.hidden)
+        }
     }
 }
