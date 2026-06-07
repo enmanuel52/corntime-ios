@@ -54,15 +54,3 @@ struct SearchScreen: View {
         
     }
 }
-
-extension Movie {
-    func asSimple() -> SimpleMovie {
-        SimpleMovie(
-            id: id,
-            posterPath: posterPath,
-            backdropPath: backdropPath,
-            title: title,
-            voteAverage: voteAverage
-        )
-    }
-}

@@ -104,16 +104,6 @@ private struct PersonRow: View {
     let persons: [PersonUi]
     let onClick: (PersonUi) -> Void
 
-    init(
-        label: String,
-        persons: [PersonUi],
-        onClick: @escaping (PersonUi) -> Void
-    ) {
-        self.label = label
-        self.persons = Array(Set(persons))
-        self.onClick = onClick
-    }
-
     var body: some View {
         Section {
             ScrollView(.horizontal, showsIndicators: false) {
@@ -135,44 +125,6 @@ private struct PersonRow: View {
             SectionLabel(label: label)
         }
     }
-}
-
-struct SectionLabel: View {
-    let label: String
-
-    var body: some View {
-        Text(label)
-            .font(.headline)
-            .fontWeight(.semibold)
-            .foregroundStyle(.gray)
-            .padding()
-    }
-}
-
-#Preview("label") {
-    SectionLabel(label: "This is a label")
-}
-private struct ActorItem: View {
-    let person: PersonUi
-    let onClick: () -> Void
-
-    var body: some View {
-        VStack {
-            Button {
-                onClick()
-            } label: {
-                AppImage(
-                    url: BASE_POSTER_IMAGE_URL + person.profilePath,
-                    placeholder: "personPoster"
-                )
-            }
-            .buttonStyle(.plain)
-            .modifier(PosterImageModifier())
-
-            Text(person.name).lineLimit(1)
-        }
-    }
-
 }
 
 private struct Overview: View {
@@ -233,18 +185,4 @@ private struct Information: View {
     )
 }
 
-private struct DetailsImage: View {
-    let url: String
 
-    var body: some View {
-        AsyncImage(url: URL(string: BASE_BACKDROP_IMAGE_URL + url)) { image in
-            image.resizable()
-                .frame(maxWidth: .infinity)
-                .scaledToFit()
-        } placeholder: {
-            Image("movieBackdrop")
-                .frame(maxWidth: .infinity)
-                .scaledToFit()
-        }
-    }
-}
