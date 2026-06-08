@@ -50,6 +50,21 @@ extension View {
                 )
         }
     }
+
+    func vRollEffect() -> some View {
+        scrollTransition { content, phase in
+            content
+                .rotation3DEffect(
+                    .degrees(phase.rollDegrees),
+                    axis: (x: 1, y: 0, z: 0),
+                    anchor: .leading
+                )
+                .scaleEffect(
+                    x: phase.isBottomTrailing ? 0.8 : 1,
+                    y: phase.isBottomTrailing ? 0.8 : 1
+                )
+        }
+    }
 }
 
 extension ScrollTransitionPhase {
@@ -83,6 +98,17 @@ extension ScrollTransitionPhase {
             0.5
         case .bottomTrailing:
             0
+        }
+    }
+
+    nonisolated var rollDegrees: Double {
+        switch self {
+        case .topLeading:
+            -30
+        case .identity:
+            0
+        case .bottomTrailing:
+            30
         }
     }
 }

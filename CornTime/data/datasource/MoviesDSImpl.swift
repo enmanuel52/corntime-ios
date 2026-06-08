@@ -8,51 +8,28 @@
 import Foundation
 import Playgrounds
 
-class MovieDSImpl: MoviesDS {
+extension MovieSection{
+    var enpoint: String {
+        switch self {
+        case .nowPlaying:  "now_playing"
+        case .popular:  "popular"
+        case .topRated:  "top_rated"
+        case .upcoming:  "upcoming"
+        }
+    }
+}
+
+class MoviesDSImpl: MoviesDS {
     let network: Network
 
     init(network: Network) {
         self.network = network
     }
-
-    func getUpcoming(page: Int) async -> Result<Page<Movie>, NetworkError> {
-
+    
+    func getBySection(page: Int, section: MovieSection) async -> Result<Page<Movie>, NetworkError> {
         await runCatching {
             let pageDto: PageDto<MovieDto> = try await network.get(
-                "movie/upcoming",
-                query: ["page": String(page)]
-            )
-            return pageDto.toModel
-        }
-    }
-
-    func getNowPlaying(page: Int) async -> Result<Page<Movie>, NetworkError> {
-
-        await runCatching {
-            let pageDto: PageDto<MovieDto> = try await network.get(
-                "movie/now_playing",
-                query: ["page": String(page)]
-            )
-            return pageDto.toModel
-        }
-    }
-
-    func getPopular(page: Int) async -> Result<Page<Movie>, NetworkError> {
-
-        await runCatching {
-            let pageDto: PageDto<MovieDto> = try await network.get(
-                "movie/popular",
-                query: ["page": String(page)]
-            )
-            return pageDto.toModel
-        }
-    }
-
-    func getTopRated(page: Int) async -> Result<Page<Movie>, NetworkError> {
-
-        await runCatching {
-            let pageDto: PageDto<MovieDto> = try await network.get(
-                "movie/top_rated",
+                "movie/\(section.enpoint)",
                 query: ["page": String(page)]
             )
             return pageDto.toModel
@@ -99,7 +76,7 @@ extension PageDto<MovieDto> {
 
 #Playground {
     Task {
-        let details = await MovieDSImpl(
+        let details = await MoviesDSImpl(
             network: Network.getDefault()
         ).get(id: 33)
 

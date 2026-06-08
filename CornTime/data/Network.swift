@@ -68,7 +68,6 @@ class Network {
             string.append("\(prefix)\(key)=\(value)")
         }
 
-        print(string)
         for (key, value) in query {
             let prefix = string.contains("?") ? "&" : "?"
             string.append("\(prefix)\(key)=\(value)")
@@ -102,7 +101,6 @@ class Network {
         do{
             decoded = try JSONDecoder().decode(T.self, from: data)
         } catch let error as DecodingError {
-            print(String(data: data, encoding: .utf8) ?? "")
             print(error.debugDescription)
             throw NetworkError.parsingError
         } catch{

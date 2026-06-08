@@ -53,10 +53,14 @@ class RootComponent: BootstrapComponent {
     }
 
     var searchVM: SearchVM {
-        SearchVM(dataSource: movieDS)
+        .init(dataSource: movieDS)
     }
 
     var watchlistVM: WatchlistVM {
-        WatchlistVM(dataSource: userMoviesDS)
+        .init(dataSource: userMoviesDS)
+    }
+
+    func sectionVM(for section: MovieSection) -> SectionVM {
+        .init(dataSource: movieDS, section: section)
     }
 }

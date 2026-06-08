@@ -9,6 +9,7 @@ import SwiftUI
 
 struct MoviesScreen: View {
     @State var viewModel: MoviesVM
+    let navToMovieSection: (MovieSection) -> Void
     let navToMovieDetails: (Int) -> Void
 
     var body: some View {
@@ -18,27 +19,24 @@ struct MoviesScreen: View {
                     .listSectionSeparator(.hidden)
             }
 
-            MainMovieRow(
-                label: String(localized: "Now Playing"),
-                movies: viewModel.state.nowPlaying,
-                onItem: navToMovieDetails,
-            )
+            ForEach(viewModel.state.moviesList, id: \.self.section) {
+                (section: MovieSection, movies: [Movie]) in
+                switch section {
+                case .nowPlaying:
+                    MainMovieRow(
+                        label: section.title,
+                        movies: movies,
+                        onItem: navToMovieDetails,
+                    ) { navToMovieSection(section) }
+                default:
+                    MovieRow(
+                        label: section.title,
+                        movies: movies,
+                        onItem: navToMovieDetails,
+                    ) { navToMovieSection(section) }
+                }
+            }
 
-            MovieRow(
-                label: String(localized: "Upcoming"),
-                movies: viewModel.state.upcoming,
-                onItem: navToMovieDetails,
-            )
-            MovieRow(
-                label: String(localized: "Popular"),
-                movies: viewModel.state.popular,
-                onItem: navToMovieDetails,
-            )
-            MovieRow(
-                label: String(localized: "Top rated"),
-                movies: viewModel.state.topRated,
-                onItem: navToMovieDetails,
-            )
         }
         .listStyle(.plain)
         .listSectionSpacing(AppDimensions.medium)
@@ -63,6 +61,7 @@ struct MovieRow: View {
     let label: String
     let movies: [Movie]
     let onItem: (Int) -> Void
+    let onSection: () -> Void
 
     var body: some View {
         if !movies.isEmpty {
@@ -85,7 +84,7 @@ struct MovieRow: View {
                 }
                 .contentMargins(.horizontal, AppDimensions.large)
             } header: {
-                SectionLabel(label: label)
+                SectionLabelRow(label: label, onSeeAll: onSection)
             }
             .listRowInsets(.init())
             .listSectionSeparator(.hidden)
@@ -97,6 +96,7 @@ struct MainMovieRow: View {
     let label: String
     let movies: [Movie]
     let onItem: (Int) -> Void
+    let onSection: () -> Void
 
     @Environment(\.verticalSizeClass) var verticalSizeClass
 
@@ -123,10 +123,33 @@ struct MainMovieRow: View {
                 .contentMargins(AppDimensions.medium, for: .scrollContent)
                 .scrollTargetBehavior(.viewAligned)
             } header: {
-                SectionLabel(label: label)
+                SectionLabelRow(label: label, onSeeAll: onSection)
             }
             .listRowInsets(.init())
             .listSectionSeparator(.hidden)
         }
     }
+}
+
+struct SectionLabelRow: View {
+    let label: String
+    let onSeeAll: () -> Void
+
+    var body: some View {
+        HStack(alignment: .center, ) {
+            SectionLabel(label: label)
+
+            Spacer()
+            
+            Button("See all") {
+                onSeeAll()
+            }
+            .padding()
+            .buttonStyle(.bordered)
+        }
+    }
+}
+
+#Preview {
+    SectionLabelRow(label:"Now playing"){}
 }

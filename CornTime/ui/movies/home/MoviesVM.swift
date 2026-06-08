@@ -1,3 +1,4 @@
+import Foundation
 //
 //  MoviesViewModel.swift
 //  CornTime
@@ -23,20 +24,8 @@ class MoviesVM {
         }
     }
 
-    // Rethink this design pattern
     private func loadData() async {
         state.loading = true
-
-        // runnig in parallel
-        async let upcomingCall = dataSource.getUpcoming(page: 1)
-        async let nowPlayingCall = dataSource.getNowPlaying(page: 1)
-        async let topRatedCall = dataSource.getTopRated(page: 1)
-        async let popularCall = dataSource.getPopular(page: 1)
-
-        let upcoming = await upcomingCall
-        let nowPlaying = await nowPlayingCall
-        let topRated = await topRatedCall
-        let popular = await popularCall
 
         func handleError(_ error: NetworkError) {
             print(error)
@@ -45,32 +34,28 @@ class MoviesVM {
             return
         }
 
-        switch upcoming {
-        case .success(let movies):
-            state.upcoming = movies.data
-        case .failure(let error):
-            handleError(error)
-        }
+        await withTaskGroup { group in
+            for section in MovieSection.allCases {
+                group.addTask {
+                    let result = await self.dataSource.getBySection(
+                        page: 1,
+                        section: section
+                    )
+                    return (section: section, result: result)
+                }
+            }
 
-        switch nowPlaying {
-        case .success(let movies):
-            state.nowPlaying = Array(movies.data.prefix(5))
-        case .failure(let error):
-            handleError(error)
-        }
+            for await item in group {
+                switch item.result {
+                case .success(let movies):
+                    state.movies[item.section] = movies.data
+                case .failure(let error):
+                    group.cancelAll()
+                    handleError(error)
+                    return
+                }
+            }
 
-        switch topRated {
-        case .success(let movies):
-            state.topRated = movies.data
-        case .failure(let error):
-            handleError(error)
-        }
-
-        switch popular {
-        case .success(let movies):
-            state.popular = movies.data
-        case .failure(let error):
-            handleError(error)
         }
 
         state.loading = false
@@ -84,10 +69,7 @@ class MoviesVM {
 
 @Observable
 class MoviesState {
-    var upcoming = [Movie]()
-    var nowPlaying = [Movie]()
-    var topRated = [Movie]()
-    var popular = [Movie]()
+    var movies = [MovieSection: [Movie]]()
     var loading = false
     var errorMessage: String? = nil
 
@@ -99,6 +81,35 @@ class MoviesState {
             if !newValue {
                 errorMessage = nil
             }
+        }
+    }
+
+    var moviesList: [(section: MovieSection, items: [Movie])] {
+        movies
+            .map { ($0.key, $0.value) }
+            .sorted { lhs, rhs in
+                if lhs.section.showOnTop {
+                    return true
+                }
+                if rhs.section.showOnTop {
+                    return false
+                }
+
+                return lhs.section.rawValue < rhs.section.rawValue
+            }
+    }
+}
+
+extension MovieSection {
+
+    /**
+        ensure the main section shows on top
+     */
+    var showOnTop: Bool {
+        switch self {
+        case .nowPlaying:
+            true
+        default: false
         }
     }
 }

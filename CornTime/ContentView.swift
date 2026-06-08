@@ -25,7 +25,12 @@ struct ContentView: View {
         TabView(selection: $selectedTab) {
             Tab("Movies", systemImage: "movieclapper", value: .movies) {
                 NavigationStack(path: $navigation) {
-                    MoviesScreen(viewModel: root.movies.moviesVM) { movieId in
+                    MoviesScreen(
+                        viewModel: root.movies.moviesVM,
+                        navToMovieSection: {
+                            navigation.append(.section($0))
+                        }
+                    ) { movieId in
                         navigation.append(.movieDetails(movieId))
                     }
                     .toolbar(
@@ -44,7 +49,7 @@ struct ContentView: View {
                 ) {
                     NavigationStack(path: $navigation) {
                         if selectedTab == .watchlist {
-                            
+
                             WatchlistScreen(viewModel: root.watchlistVM) {
                                 movieId in
                                 navigation.append(.movieDetails(movieId))
@@ -52,7 +57,7 @@ struct ContentView: View {
                             .navigationDestination(root: root) {
                                 navigation.append($0)
                             }
-                            .onAppear{
+                            .onAppear {
                                 print("watchlist appeared")
                             }
                         }
@@ -140,6 +145,11 @@ extension View {
                     viewModel: root.auth.loginVM,
                     onLoggedIn: onResetNavigation
                 )
+            case .section(let value):
+                SectionScreen(viewModel: root.sectionVM(for: value)) {
+                    movieId in
+                    onNavigate(.movieDetails(movieId))
+                }
             }
         }
     }

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		341F0CAC2FD6650600EBA0BF /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 341F0CAB2FD6650600EBA0BF /* ComposableArchitecture */; };
 		34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE512FCCC811007D2A8B /* NeedleFoundation */; };
 		34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */; };
 		34E3DF342FD277A1007D2A8B /* ConfidentialKit in Frameworks */ = {isa = PBXBuildFile; productRef = 34E3DF332FD277A1007D2A8B /* ConfidentialKit */; };
@@ -43,6 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				341F0CAC2FD6650600EBA0BF /* ComposableArchitecture in Frameworks */,
 				34E3DF342FD277A1007D2A8B /* ConfidentialKit in Frameworks */,
 				34E3DE542FCCC811007D2A8B /* NeedleFoundationTest in Frameworks */,
 				34E3DE522FCCC811007D2A8B /* NeedleFoundation in Frameworks */,
@@ -94,6 +96,7 @@
 				34E3DE532FCCC811007D2A8B /* NeedleFoundationTest */,
 				34E3DF332FD277A1007D2A8B /* ConfidentialKit */,
 				34E3DF422FD35607007D2A8B /* Lottie */,
+				341F0CAB2FD6650600EBA0BF /* ComposableArchitecture */,
 			);
 			productName = CornTime;
 			productReference = 348545392FC9FCBE00725ED8 /* CornTime.app */;
@@ -128,6 +131,7 @@
 				34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */,
 				34E3DF322FD277A1007D2A8B /* XCRemoteSwiftPackageReference "swift-confidential" */,
 				34E3DF412FD35607007D2A8B /* XCRemoteSwiftPackageReference "lottie-ios" */,
+				341F0CAA2FD6650600EBA0BF /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3485453A2FC9FCBE00725ED8 /* Products */;
@@ -392,6 +396,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		341F0CAA2FD6650600EBA0BF /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.25.5;
+			};
+		};
 		34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/uber/needle";
@@ -419,6 +431,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		341F0CAB2FD6650600EBA0BF /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 341F0CAA2FD6650600EBA0BF /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
 		34E3DE512FCCC811007D2A8B /* NeedleFoundation */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 34E3DE502FCCC811007D2A8B /* XCRemoteSwiftPackageReference "needle" */;

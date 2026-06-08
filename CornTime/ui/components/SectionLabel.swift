@@ -8,12 +8,13 @@ import SwiftUI
 
 struct SectionLabel: View {
     let label: String
+    let color: Color = .gray
 
     var body: some View {
         Text(label)
             .font(.headline)
             .fontWeight(.semibold)
-            .foregroundStyle(.gray)
+            .foregroundStyle(color)
             .padding()
     }
 }

@@ -22,7 +22,7 @@ class NetworkComponent: Component<NetworkDependency> {
     }
 
     public var movieDS: MoviesDS {
-        MovieDSImpl(network: network)
+        MoviesDSImpl(network: network)
     }
 
     public var actorDS: ActorDS {
