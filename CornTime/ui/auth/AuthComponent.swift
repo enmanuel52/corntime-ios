@@ -43,7 +43,7 @@ class AuthComponent: Component<AuthDependency> {
         LoginChainHandler(createRequestToken: createRequestTokenChainHandler)
     }
 
-    var loginVM: LoginVM {
-        LoginVM(loginChainHandler: loginChainHandler)
+    var loginReducer: LoginReducer {
+        .init(loginChainHandler: loginChainHandler)
     }
 }

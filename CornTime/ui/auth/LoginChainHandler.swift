@@ -62,7 +62,7 @@ class CreateSessionChainHandler: ChainHandler {
     var next: Next? { createSessionId }
     
     func handle(_ request: LoginState) async throws {
-        let result = await dataSource.createSessionFromLogin(request.request)
+        let result = await dataSource.createSessionFromLogin(request.getRequest())
         switch result {
         case .success(_):
             print("create session succeeded")

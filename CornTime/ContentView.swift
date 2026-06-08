@@ -6,6 +6,7 @@
 //
 
 import Combine
+import ComposableArchitecture
 import SwiftUI
 
 struct ContentView: View {
@@ -87,6 +88,7 @@ struct ContentView: View {
                     SearchScreen(viewModel: root.searchVM, query: query) {
                         movieId in
                         navigation.append(.movieDetails(movieId))
+                        selectedTab = .movies
                     }
                     .navigationDestination(root: root) {
                         navigation.append($0)
@@ -142,7 +144,9 @@ extension View {
                 }
             case .login:
                 LoginScreen(
-                    viewModel: root.auth.loginVM,
+                    store: Store(initialState: .init()) {
+                        root.auth.loginReducer
+                    },
                     onLoggedIn: onResetNavigation
                 )
             case .section(let value):

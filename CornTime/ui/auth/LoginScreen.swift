@@ -6,25 +6,28 @@
 //
 
 import SwiftUI
+import ComposableArchitecture
 
 struct LoginScreen: View {
-    @State var viewModel: LoginVM
+    @Bindable var store: StoreOf<LoginReducer>
     let onLoggedIn: () -> Void
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
 
     var showAlert: Binding<Bool> {
         Binding(
-            get: { viewModel.state.showAlert == true },
+            get: { store.showAlert == true },
             set: { newValue in
-                viewModel.state.showAlert = newValue
+                if newValue == false {
+                    store.send(.dismissAlert)
+                }
             }
         )
     }
 
     var body: some View {
-        if viewModel.state.loading {
-            ProgressView("Loading movies")
+        if store.loading {
+            ProgressView("Logging in")
         }
         ScrollView(showsIndicators: false) {
             VStack {
@@ -40,23 +43,23 @@ struct LoginScreen: View {
                     ).textParragraph()
 
                     BasicField(
-                        text: $viewModel.state.username,
+                        text: $store.username,
                         label: String(localized: "Username"),
                         leadingImage: "envelope",
-                        error: viewModel.state.usernameError,
+                        error: store.usernameError,
                     )
 
                     PassworField(
-                        text: $viewModel.state.password,
+                        text: $store.password,
                         label: String(localized: "Password"),
                         leadingImage: "lock.rectangle",
-                        error: viewModel.state.passwordError,
+                        error: store.passwordError,
                     )
 
                     FilledButton(label: String(localized: "Log In")) {
-                        Task { await viewModel.login() }
+                        store.send(.loginButtonTapped)
                     }
-                    .disabled(!viewModel.state.isInputValid)
+                    .disabled(!store.buttonEnabled)
 
                     CreateAcountSectionLabel()
 
@@ -85,15 +88,15 @@ struct LoginScreen: View {
         .scrollBounceBehavior(.basedOnSize)
         .alert("Error", isPresented: showAlert) {
             Button("Accept", role: .close) {
-                viewModel.dismissDialog()
+                store.send(.dismissAlert)
             }
         } message: {
-            if let message = viewModel.state.errorMessage {
+            if let message = store.errorMessage {
                 Text(message)
             }
         }
         .onChange(
-            of: viewModel.state.succeed,
+            of: store.succeed,
             { _, succeed in
                 if succeed {
                     onLoggedIn()
